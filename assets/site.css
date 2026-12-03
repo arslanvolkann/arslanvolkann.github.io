@@ -1082,6 +1082,7 @@ html{scroll-behavior:smooth;scroll-padding-top:calc(var(--hdr, 100px) + 12px)}
 .posts{display:grid;gap:14px}
 .post-card{display:grid;grid-template-columns:minmax(0,260px) 1fr;gap:16px;border:1px solid var(--line2);border-radius:8px;padding:12px;background:var(--surface)}
 .post-card.soon{grid-template-columns:1fr;border-style:dashed;opacity:.9}
+.post-card:not(:has(> .pc-img)){grid-template-columns:1fr}   /* resimsiz kart: metin kutuyu kaplar */
 .pc-img img{display:block;width:100%;height:auto;border-radius:6px;border:1px solid var(--line2)}
 #app.site .pc-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:12.5px;color:var(--ink2);margin:0 0 6px}
 .tag{padding:1px 8px;border-radius:5px;background:var(--surface2);border:1px solid var(--line2);font-weight:500}
