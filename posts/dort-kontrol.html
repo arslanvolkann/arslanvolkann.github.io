@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bir yapıştırma tasarımında önce neye bakmalı? — Volkan Arslan</title>
+<meta name="description" content="An athermal lens bond involves dozens of inputs and checks, but the decision usually rests on four questions: is there a solution, will the glass break, how much tension arises in the glass, will the adhesive hold? These four questions and the tool's simple view.">
+<meta name="author" content="Volkan Arslan">
+<meta property="og:title" content="Bir yapıştırma tasarımında önce neye bakmalı? — Volkan Arslan">
+<meta property="og:description" content="An athermal lens bond involves dozens of inputs and checks, but the decision usually rests on four questions: is there a solution, will the glass break, how much tension arises in the glass, will the adhesive hold? These four questions and the tool's simple view.">
+<meta property="og:type" content="article">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d5b88'/%3E%3Ctext x='16' y='21.5' font-family='Arial,sans-serif' font-size='14' font-weight='700' fill='%23fff' text-anchor='middle'%3EVA%3C/text%3E%3C/svg%3E">
+<script>try{var __q=new URLSearchParams(location.search),__qt=__q.get("t"),__ql=__q.get("l");if(__qt&&/^(system|light|dark|holiday)$/.test(__qt))localStorage.setItem("va-site-tema",__qt);if(__ql&&/^(en|tr|de)$/.test(__ql))localStorage.setItem("athermal-bag-hesabi-v14-dil",__ql);if(__qt||__ql){__q.delete("t");__q.delete("l");var __s=__q.toString();history.replaceState(null,"",location.pathname+(__s?"?"+__s:"")+location.hash)}}catch(e){}</script>
+<script>try{var __t=localStorage.getItem("va-site-tema");if(__t===null){var __sd=new Date(),__sm=__sd.getMonth(),__sg=__sd.getDate();if((__sm===11&&__sg>=15)||(__sm===0&&__sg<=6))__t="holiday"}if(__t==="light"||__t==="dark"||__t==="holiday"){document.documentElement.setAttribute("data-theme",__t);var __v=false;if(__t==="holiday"){var __s=JSON.parse(localStorage.getItem("athermal-bag-hesabi-v14-yilbasi")||"{}").variant,__d=new Date(),__h=__d.getHours()+__d.getMinutes()/60;__v=__s==="day"||(__s!=="night"&&((__h>=6&&__h<9.5?(__h-6)/5.25:(__h>=9.5&&__h<15?1:(__h>=15&&__h<16.5?1-(__h-15)/0.75:0)))>=0.5))}if(__v)document.documentElement.setAttribute("data-hol-var","day");document.documentElement.style.colorScheme=__t==="holiday"?(__v?"light":"dark"):__t}}catch(e){}try{var __l=null;try{__l=localStorage.getItem("athermal-bag-hesabi-v14-dil")}catch(e){}if(__l!=="tr"&&__l!=="de"&&__l!=="en"){var __a=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||""];__l="en";for(var __i=0;__i<__a.length;__i++){var __p=String(__a[__i]||"").slice(0,2).toLowerCase();if(__p==="tr"||__p==="de"||__p==="en"){__l=__p;break}}}document.documentElement.setAttribute("lang",__l)}catch(e){document.documentElement.setAttribute("lang","en")}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<div id="app" class="site" data-page="post">
+  <a class="skip" href="#main">İçeriğe geç</a>
+  <header class="top">
+    <div class="wrap">
+      <div class="row1">
+        <div>
+          <h1><a class="brand" href="../index.html" translate="no"><span class="mono" aria-hidden="true">VA</span>Volkan Arslan</a></h1>
+        </div>
+        <div class="hdrR">
+          <div class="themebox langbox" translate="no">
+            <button type="button" class="themebtn langbtn" id="langBtn" aria-haspopup="true" aria-expanded="false" aria-controls="langMenu" aria-label="Language / Dil: English">EN</button>
+            <div class="thememenu langmenu" id="langMenu" role="radiogroup" aria-label="Language / Dil" hidden>
+              <button type="button" role="radio" aria-checked="true" data-lang-opt="en" lang="en">English</button>
+              <button type="button" role="radio" aria-checked="false" data-lang-opt="de" lang="de">Deutsch</button>
+              <button type="button" role="radio" aria-checked="false" data-lang-opt="tr" lang="tr">Türkçe</button>
+            </div>
+          </div>
+          <div class="themebox">
+            <button type="button" class="themebtn" id="themeBtn" aria-haspopup="true" aria-expanded="false" aria-controls="themePop" aria-label="Tema: Sistem"><span id="themeIco" aria-hidden="true"></span></button>
+            <div class="thememenu" id="themePop" hidden>
+              <div id="themeMenu" role="radiogroup" aria-label="Tema">
+                <button type="button" role="radio" aria-checked="true" data-theme-opt="system">Sistem</button>
+                <button type="button" role="radio" aria-checked="false" data-theme-opt="light">Açık</button>
+                <button type="button" role="radio" aria-checked="false" data-theme-opt="dark">Koyu</button>
+                <button type="button" role="radio" aria-checked="false" data-theme-opt="holiday">Yılbaşı<span class="seas" hidden> (sezon: otomatik)</span></button>
+              </div>
+              <div id="holMenuX" class="thx" hidden>
+                <button type="button" id="holRunBtn" aria-pressed="true">Karı durdur</button>
+                <button type="button" id="holSetBtn" aria-haspopup="dialog">Yılbaşı efektleri…</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <nav class="tabs sitenav" aria-label="Site">
+        <a href="../index.html" data-nav="home">Yazılar</a>
+        <a href="../tools.html" data-nav="tools"><span class="tm">Araçlar</span><span class="td">Hesaplama araçları</span></a>
+        <a href="../about.html" data-nav="about">Hakkımda</a>
+        <a href="../license.html" data-nav="license">Lisans</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap site-main" id="main">
+    <div role="tabpanel" id="sitePane" aria-label="İçerik">
+    <div class="site-stack">
+      <article class="card post" aria-labelledby="postTitle">
+        <p class="post-back"><a href="../index.html">← Tüm yazılar</a></p>
+        <p class="pc-meta"><span class="tag">Opto-mekanik</span> <span class="tag">Yapıştırma</span> <span class="tag">Hesaplama araçları</span> <span class="pc-date">Aralık 2026</span></p>
+        <h2 class="post-title" id="postTitle">Bir yapıştırma tasarımında önce neye bakmalı?</h2>
+
+        <h3>Neden dört soru?</h3>
+
+        <p>Bir yapıştırma tasarımının ilk turunda genellikle şunu bilmek isteriz: bu malzeme üçlüsüyle, bu sıcaklık aralığında, bu pad düzeniyle iş olur mu? Weibull seti, gerilme yığılma katsayısı, güvenlik katsayısı, tolerans sınıfı gibi ayrıntılar sonucu değiştirir, ama ilk turda çoğunlukla makul varsayılanlarla başlanır. Kararı belirleyen kontroller ise azdır.</p>
+
+        <figure class="post-fig"><img src="../assets/dort-kontrol.svg" alt="Optik (α_o), pad biçiminde yapıştırıcı (α_b) ve yuva (α_c) kesiti. 1: athermal bağ kalınlığı ve sıra kuralı, 2: camın kırılma olasılığı, 3: bağın basmasının camda oluşturduğu çekme, 4: yapıştırıcı dayanımı. Kırmızı oklar bağın cama uyguladığı basmayı gösterir." loading="lazy"><figcaption>Optik (α_o), pad biçiminde yapıştırıcı (α_b) ve yuva (α_c) kesiti. 1: athermal bağ kalınlığı ve sıra kuralı, 2: camın kırılma olasılığı, 3: bağın basmasının camda oluşturduğu çekme, 4: yapıştırıcı dayanımı. Kırmızı oklar bağın cama uyguladığı basmayı gösterir.</figcaption></figure>
+
+        <h3>1. Athermal çözüm var mı? (madde 1–2)</h3>
+
+        <p>Athermal bağ kalınlığı, sıcaklık değiştiğinde bağda radyal gerilme oluşmamasını sağlayan kalınlıktır. En basit hali Bayar denklemidir: yapıştırıcının ısıl uzaması, yuva ile optiğin yarıçap değişimlerinin farkını karşılamalıdır, h = r_o(α_c − α_o)/(α_b − α_c) (Monti, Athermal Bonded Mounts, Denk. 1–2 ve 6, s.4–6). Araç, Poisson etkisini ve bağın sınırlanmasını da hesaba katan van Bezooijen ve türevi denklemleri kullanır (aynı kaynak, Denk. 10–11, s.8–9).</p>
+
+        <p>Bu denklemlerden iki şey çıkar:</p>
+
+        <ul>
+          <li>Sıra kuralı: pozitif bir kalınlık için genleşme katsayıları uygun sırada olmalıdır. Bayar denkleminde bu, (α_c − α_o) ile (α_b − α_c) farklarının aynı işarette olması demektir; pratikteki olağan durum, yapıştırıcının yuvadan, yuvanın da optikten fazla genleşmesidir. Sıra bozuksa hiçbir kalınlık işe yaramaz; malzeme seçimini değiştirmek gerekir.</li>
+
+          <li>Kalınlık uygulanabilir mi: çok ince bir bağ toleransla tutturulamaz; pad montajda bağ kalınlığı pad çapına yaklaşırsa denklemlerin dayandığı ince bağ varsayımı zayıflar.</li>
+
+        </ul>
+        <p>Bu soru "hayır" ise diğerlerine bakmanın anlamı yoktur.</p>
+
+        <h3>2. Cam kırılır mı? (madde 5)</h3>
+
+        <p>Cam gevrek bir malzemedir; dayanımı tek bir sayı değil, yüzey kusurlarına bağlı bir dağılımdır. Kırılma olasılığı Weibull dağılımıyla hesaplanır: P_f = 1 − exp[−(σ/σ₀)^m] (Kasunic, Optomechanical Systems Engineering, Denk. 6.10, s.126). Burada σ₀ karakteristik dayanım, m Weibull modülüdür; ikisi de yüzey işlemine ve gerilme altındaki alana bağlıdır. Numune alanı ile bağ alanı farklıysa dayanım alanla ölçeklenir (Pepi, Strength Properties of Glass and Ceramics, Denk. 10.8, s.81).</p>
+
+        <p>Araç camdaki en büyük gerilmeyi bir gerilme yığılma katsayısı ve güvenlik katsayısıyla büyütüp bu olasılığı hesaplar ve bir hedefle (varsayılan 10⁻⁴) karşılaştırır. Kasunic'in tablosu bu yaklaşımın neden önemli olduğunu gösterir: 6.9 MPa'da N-BK7 için kırılma olasılığı pratikte sıfırken kalsiyum florür için 0.93'tür (Tablo 6.2, s.127).</p>
+
+        <h3>3. Camda ne kadar çekme oluşuyor? (madde 6)</h3>
+
+        <p>Bağ camı itiyorsa (basma) içgüdüsel olarak zararsız olduğunu düşünürüz. Oysa basma, camın içinde Poisson etkisiyle bir çekme de oluşturur: σ_t ≈ (1 − 2ν)/3 · |σ_c| (Kasunic, Denk. 6.7, s.120). Araç bu yüzden radyal çekmeyi ve basmanın oluşturduğu çekmeyi ayrı ayrı gösterir ve izin verilen değerle karşılaştırır. Bu konu ayrı bir yazıda ayrıntılı olarak ele alındı.</p>
+
+        <h3>4. Yapıştırıcı dayanır mı? (madde 7)</h3>
+
+        <p>Yapıştırıcı, ısıl gerilme ve yanal şok altında kaymaya ve çekmeye zorlanır. Araç, yapıştırıcının kayma dayanımını, bağ kenarındaki gerilme yığılmasını ve güvenlik katsayısını hesaba katarak bir oran verir; oran 1'in altındaysa yapıştırıcı yetersizdir.</p>
+
+        <h3>Diğer kontroller ne zaman öne çıkar?</h3>
+
+        <p>Pratik kalınlık aralığı (madde 3), camsı geçiş sıcaklığı Tg (madde 4), yuva akma dayanımı (madde 8) ve doğal frekans (madde 9) da kontrol ediliyor. Bunlar çoğu tasarımda kararı değiştirmez, ama değiştirdiklerinde önemlidir; örneğin çalışma aralığı yapıştırıcının Tg'sini kesiyorsa ya da ince bir yuva duvarı akıyorsa.</p>
+
+        <h3>Basit görünüm</h3>
+
+        <p>Aracın basit görünümü bu sırayı izliyor; başlıklardaki madde numaraları araçtaki kontrol panosunun numaralarıdır. Girdilerde yalnız malzemeler, geometri (optik çapı ve kalınlığı, pad sayısı ve çapı), üç sıcaklık ve şok ivmesi var; geri kalan her şey mevcut değerleriyle hesaba giriyor. Sonuçta karar, çizime yazılacak bağ kalınlığı ve toleransı ve yukarıdaki dört kontrol görünüyor. Diğer kontroller yalnız bir sorun gösterdiklerinde listeye ekleniyor.</p>
+
+        <p>Hesap, tam görünümdekiyle birebir aynı. Gizli bir ayar varsayılandan farklıysa (örneğin bir senaryodan yüklenen farklı bir gerilme yığılma katsayısı) basit görünüm bunu açıkça söylüyor; böylece sade ekran, sonucu belirleyen bir varsayımı saklamıyor. Ayrıntıya inmek gerektiğinde tek tıkla tam görünüme geçiliyor.</p>
+
+        <div class="btnrow"><a class="btn pri" href="../tools/athermal/index.html">Aracı aç</a><a class="btn" href="../tools.html">Hesaplama araçları</a></div>
+
+        <h3>Kaynaklar</h3>
+
+        <ul>
+          <li>C. Monti, Athermal Bonded Mounts.</li>
+
+          <li>K. J. Kasunic, Optomechanical Systems Engineering, Wiley, 2015, Bölüm 6.</li>
+
+          <li>J. W. Pepi, Strength Properties of Glass and Ceramics, SPIE Press, 2014, Bölüm 10.</li>
+
+        </ul>
+      </article>
+    </div>
+    </div>
+  </main>
+  <footer class="wrap">
+    <p><span translate="no">© 2026 Volkan Arslan</span> · <a href="../license.html">Lisans</a> · <a href="https://www.linkedin.com/in/arslanvolkan" target="_blank" rel="noopener noreferrer">LinkedIn</a> · <a href="#" class="site-mail">e-posta</a></p>
+    <p>Temayı sağ üstteki menüden değiştirebilirsiniz. Yılbaşı temasında kar topu, kardan adam, süsler ve iki kedi var.</p>
+  </footer>
+</div>
+<script src="../assets/i18n/dort-kontrol.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bir vidayı sıkınca ne olur? — Volkan Arslan</title>
+<meta name="description" content="In an opto-mechanical assembly a bolt is a spring that presses the parts together. The real design question is not whether the bolt breaks but whether the preload stays sufficient under shock and temperature: the parts must not separate or slip. Preload, load sharing and the uncertainty of tightening torque.">
+<meta name="author" content="Volkan Arslan">
+<meta property="og:title" content="Bir vidayı sıkınca ne olur? — Volkan Arslan">
+<meta property="og:description" content="In an opto-mechanical assembly a bolt is a spring that presses the parts together. The real design question is not whether the bolt breaks but whether the preload stays sufficient under shock and temperature: the parts must not separate or slip. Preload, load sharing and the uncertainty of tightening torque.">
+<meta property="og:type" content="article">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d5b88'/%3E%3Ctext x='16' y='21.5' font-family='Arial,sans-serif' font-size='14' font-weight='700' fill='%23fff' text-anchor='middle'%3EVA%3C/text%3E%3C/svg%3E">
+<script>try{var __q=new URLSearchParams(location.search),__qt=__q.get("t"),__ql=__q.get("l");if(__qt&&/^(system|light|dark|holiday)$/.test(__qt))localStorage.setItem("va-site-tema",__qt);if(__ql&&/^(en|tr|de)$/.test(__ql))localStorage.setItem("athermal-bag-hesabi-v14-dil",__ql);if(__qt||__ql){__q.delete("t");__q.delete("l");var __s=__q.toString();history.replaceState(null,"",location.pathname+(__s?"?"+__s:"")+location.hash)}}catch(e){}</script>
+<script>try{var __t=localStorage.getItem("va-site-tema");if(__t===null){var __sd=new Date(),__sm=__sd.getMonth(),__sg=__sd.getDate();if((__sm===11&&__sg>=15)||(__sm===0&&__sg<=6))__t="holiday"}if(__t==="light"||__t==="dark"||__t==="holiday"){document.documentElement.setAttribute("data-theme",__t);var __v=false;if(__t==="holiday"){var __s=JSON.parse(localStorage.getItem("athermal-bag-hesabi-v14-yilbasi")||"{}").variant,__d=new Date(),__h=__d.getHours()+__d.getMinutes()/60;__v=__s==="day"||(__s!=="night"&&((__h>=6&&__h<9.5?(__h-6)/5.25:(__h>=9.5&&__h<15?1:(__h>=15&&__h<16.5?1-(__h-15)/0.75:0)))>=0.5))}if(__v)document.documentElement.setAttribute("data-hol-var","day");document.documentElement.style.colorScheme=__t==="holiday"?(__v?"light":"dark"):__t}}catch(e){}try{var __l=null;try{__l=localStorage.getItem("athermal-bag-hesabi-v14-dil")}catch(e){}if(__l!=="tr"&&__l!=="de"&&__l!=="en"){var __a=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||""];__l="en";for(var __i=0;__i<__a.length;__i++){var __p=String(__a[__i]||"").slice(0,2).toLowerCase();if(__p==="tr"||__p==="de"||__p==="en"){__l=__p;break}}}document.documentElement.setAttribute("lang",__l)}catch(e){document.documentElement.setAttribute("lang","en")}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<div id="app" class="site" data-page="post">
+  <a class="skip" href="#main">İçeriğe geç</a>
+  <header class="top">
+    <div class="wrap">
+      <div class="row1">
+        <div>
+          <h1><a class="brand" href="../index.html" translate="no"><span class="mono" aria-hidden="true">VA</span>Volkan Arslan</a></h1>
+        </div>
+        <div class="hdrR">
+          <div class="themebox langbox" translate="no">
+            <button type="button" class="themebtn langbtn" id="langBtn" aria-haspopup="true" aria-expanded="false" aria-controls="langMenu" aria-label="Language / Dil: English">EN</button>
+            <div class="thememenu langmenu" id="langMenu" role="radiogroup" aria-label="Language / Dil" hidden>
+              <button type="button" role="radio" aria-checked="true" data-lang-opt="en" lang="en">English</button>
+              <button type="button" role="radio" aria-checked="false" data-lang-opt="de" lang="de">Deutsch</button>
+              <button type="button" role="radio" aria-checked="false" data-lang-opt="tr" lang="tr">Türkçe</button>
+            </div>
+          </div>
+          <div class="themebox">
+            <button type="button" class="themebtn" id="themeBtn" aria-haspopup="true" aria-expanded="false" aria-controls="themePop" aria-label="Tema: Sistem"><span id="themeIco" aria-hidden="true"></span></button>
+            <div class="thememenu" id="themePop" hidden>
+              <div id="themeMenu" role="radiogroup" aria-label="Tema">
+                <button type="button" role="radio" aria-checked="true" data-theme-opt="system">Sistem</button>
+                <button type="button" role="radio" aria-checked="false" data-theme-opt="light">Açık</button>
+                <button type="button" role="radio" aria-checked="false" data-theme-opt="dark">Koyu</button>
+                <button type="button" role="radio" aria-checked="false" data-theme-opt="holiday">Yılbaşı<span class="seas" hidden> (sezon: otomatik)</span></button>
+              </div>
+              <div id="holMenuX" class="thx" hidden>
+                <button type="button" id="holRunBtn" aria-pressed="true">Karı durdur</button>
+                <button type="button" id="holSetBtn" aria-haspopup="dialog">Yılbaşı efektleri…</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <nav class="tabs sitenav" aria-label="Site">
+        <a href="../index.html" data-nav="home">Yazılar</a>
+        <a href="../tools.html" data-nav="tools"><span class="tm">Araçlar</span><span class="td">Hesaplama araçları</span></a>
+        <a href="../about.html" data-nav="about">Hakkımda</a>
+        <a href="../license.html" data-nav="license">Lisans</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap site-main" id="main">
+    <div role="tabpanel" id="sitePane" aria-label="İçerik">
+    <div class="site-stack">
+      <article class="card post" aria-labelledby="postTitle">
+        <p class="post-back"><a href="../index.html">← Tüm yazılar</a></p>
+        <p class="pc-meta"><span class="tag">Opto-mekanik</span> <span class="tag">Vida bağlantısı</span> <span class="tag">Hesaplama araçları</span> <span class="pc-date">Aralık 2026</span></p>
+        <h2 class="post-title" id="postTitle">Bir vidayı sıkınca ne olur?</h2>
+
+        <h3>Vida bir yaydır</h3>
+
+        <p>Vida sıkıldığında uzar, sıktığı parçalar ise sıkışır. Vidada kalan bu çekme kuvvetine ön gerilme (preload) denir; parçaları birbirine bastıran da odur. Vida ve sıkılan parçalar birbirine karşı çalışan iki yay gibi davranır: vida yumuşak ve uzun bir yay, sıkılan parçalar ise kısa ve sert bir yaydır.</p>
+
+        <figure class="post-fig"><img src="../assets/vida-diyagram.svg" alt="Vidalı bağlantı kesiti. Vida çekmededir (P_p, k_b, mavi oklar); vidanın altındaki sarı bölge basmadadır (P_c, k_c, turuncu oklar). Dış yük P_t üst parçayı kaldırmaya çalışır; kırmızı kesikli çizgi, basma sıfıra inerse (P_c → 0) parçaların ayrılacağı arayüzdür." loading="lazy"><figcaption>Vidalı bağlantı kesiti. Vida çekmededir (P_p, k_b, mavi oklar); vidanın altındaki sarı bölge basmadadır (P_c, k_c, turuncu oklar). Dış yük P_t üst parçayı kaldırmaya çalışır; kırmızı kesikli çizgi, basma sıfıra inerse (P_c → 0) parçaların ayrılacağı arayüzdür.</figcaption></figure>
+
+        <h3>Dış yük nasıl paylaşılır?</h3>
+
+        <p>Bağlantıya parçaları ayırmaya çalışan bir dış yük geldiğinde, bu yükün tamamı vidaya binmez. Yükün bir kısmı vidadaki çekmeyi artırır, kalan kısmı parçalar arasındaki basmayı azaltır. Paylaşımı iki yayın sertlik oranı belirler:</p>
+
+        <p>φ = k_b / (k_b + k_c)</p>
+
+        <p>Burada k_b vidanın, k_c sıkılan parçaların eksenel sertliğidir. Vidaya gelen ek yük ΔP_b = n · φ · P_t olur; n, yükün sıkılan parçalara nereden girdiğini hesaba katan bir katsayıdır (NASA-STD-5020B, Denk. 8–9). İyi tasarlanmış bir bağlantıda vida dış yükün genellikle yüzde 20'sinden azını taşır (NASA TM-106943, s.2).</p>
+
+        <p>Bu yüzden ön gerilmeli bir bağlantıda dış yük vidayı çok az zorlar; asıl sınır başka yerdedir.</p>
+
+        <h3>Asıl soru: ayrılma ve kayma</h3>
+
+        <p>Dış yük parçalar arasındaki basmayı tamamen kaldırırsa parçalar ayrılır. Bundan sonra yükün tamamı vidaya biner, bağlantının sertliği düşer ve parçanın konumu artık tanımlı değildir. Bir optik montajda bu, hizalamanın kaybı demektir. Bu yüzden ön gerilmeli bağlantılarda ayrılmaya izin verilmez ve en küçük ön gerilme, ayrılma yükünü bir güvenlik katsayısıyla karşılamalıdır (NASA TM-106943, s.18–19; NASA-STD-5020B, Denk. 19).</p>
+
+        <p>Yanal yükte ise parçaları yerinde tutan şey sürtünmedir. NASA-STD-5020B, eş merkezli yüklenen ve eş ön gerilmeli vidalardan oluşan bir bağlantı için kaymaya karşı güvenlik payını şöyle tanımlar (Ek A.10, Denk. 84):</p>
+
+        <p>MS_kayma = μ · n_f · P_p,min / [ FS · (P_s + μ · P_t) ] − 1</p>
+
+        <p>Burada μ arayüzdeki sürtünme katsayısı, n_f vida sayısı, P_p,min vida başına en küçük ön gerilme, P_s bağlantıya gelen yanal (kesme) yük, P_t bağlantıya gelen eksenel yük, FS güvenlik katsayısıdır. Paydadaki μ · P_t terimi, eksenel yükün sıkma kuvvetini tamamen azalttığı varsayımından gelir. Yük eksantrikse vida başına ayrı kontrol (Denk. 86), sonlu elemanlar analizi ya da test gerekir. Vida dayanımı yeterli olsa bile kayma, parçanın konumunu ve dolayısıyla hizalamayı bozar.</p>
+
+        <p>İki kontrolde de belirleyici olan en büyük değil, en küçük ön gerilmedir. Kayma kontrolünde standart, en küçük ön gerilmeyi hesaplarken saçılım payını vida sayısının kareköküne böler (Denk. 5; Ek A.2.1).</p>
+
+        <h3>Tork neden belirsiz?</h3>
+
+        <p>Ön gerilme genellikle doğrudan ölçülmez; tork anahtarıyla uygulanan torktan çıkarılır:</p>
+
+        <p>T = K · D · P</p>
+
+        <p>Burada T sıkma torku, K tork-sürtünme katsayısı (nut factor), D vidanın anma çapı, P ön gerilmedir (Field Guide to Optomechanical Design and Analysis, s.36). Sorun K'dadır: uygulanan torkun büyük kısmı dişlerdeki ve vida başı altındaki sürtünmeyi yenmeye gider ve sürtünme, yağlamaya, yüzey durumuna ve kaplamaya göre büyük ölçüde değişir. K yağlanmış vidalarda yaklaşık 0.11–0.15, yağlanmamış vidalarda yaklaşık 0.2 mertebesindedir (NASA TM-106943, s.4); bu değerler yalnız başlangıç tahminidir.</p>
+
+        <p>Sonuç olarak aynı torkla sıkılan vidalarda ön gerilme geniş bir aralıkta saçılır. El ile tork anahtarı ve yağlanmış vida için saçılım yaklaşık ±%25 alınır (NASA TM-106943, s.3); NASA-STD-5020B, test verisi olmadığında ayrılma açısından kritik olmayan bağlantılar için yağlanmış vidada %25, yağlanmamış vidada %35 öngörür (Tablo 3). Kaynaklar bu değerleri yöntem ve uygulama koşullarına bağlı veriyor; kesin sayı olarak değil, mertebe olarak okunmalıdır.</p>
+
+        <p>Bu saçılım iki yönde de önemlidir: en büyük ön gerilme vidanın akma kontrolünü, en küçük ön gerilme ayrılma ve kayma kontrollerini belirler.</p>
+
+        <h3>Sıcaklık ve oturma</h3>
+
+        <p>Ön gerilme sıkıldığı değerde de kalmaz. Vida ile sıkılan parçaların ısıl genleşme katsayıları farklıysa sıcaklık değiştikçe ön gerilme artar ya da azalır; örneğin çelik vida ile alüminyum parça. Yüzey pürüzlerinin ilk yükleme altında ezilmesi (oturma) ve zamanla gevşeme de bir miktar ön gerilme kaybettirir. NASA-STD-5020B en küçük ön gerilmeyi, başlangıç saçılımından bu kayıpları ve sıcaklık etkisini düşerek hesaplar (Denk. 1–2, Tablo 1).</p>
+
+        <h3>Sırada ne var?</h3>
+
+        <p>Bir flanşı birden çok vidayla tutan bağlantılarda şok yükünün vidalara dağılımını, ön gerilmeyi ve saçılımını, yük paylaşımını, vida ve diş dayanımını, ayrılma ve kayma kontrollerini ve sıkma torkunu bir arada hesaplayan yeni bir hesap aracı hazırlanıyor. Hazır olduğunda araçlar sayfasında yer alacak.</p>
+        <div class="btnrow"><a class="btn" href="../tools.html">Hesaplama araçları</a></div>
+
+        <h3>Kaynaklar</h3>
+
+        <ul>
+          <li>J. A. Chambers, Preloaded Joint Analysis Methodology for Space Flight Systems, NASA TM-106943, 1995.</li>
+
+          <li>NASA-STD-5020B, Requirements for Threaded Fastening Systems in Spaceflight Hardware, 2021.</li>
+
+          <li>K. Schwertz, J. H. Burge, Field Guide to Optomechanical Design and Analysis, SPIE Press, 2012.</li>
+
+        </ul>
+      </article>
+    </div>
+    </div>
+  </main>
+  <footer class="wrap">
+    <p><span translate="no">© 2026 Volkan Arslan</span> · <a href="../license.html">Lisans</a> · <a href="https://www.linkedin.com/in/arslanvolkan" target="_blank" rel="noopener noreferrer">LinkedIn</a> · <a href="#" class="site-mail">e-posta</a></p>
+    <p>Temayı sağ üstteki menüden değiştirebilirsiniz. Yılbaşı temasında kar topu, kardan adam, süsler ve iki kedi var.</p>
+  </footer>
+</div>
+<script src="../assets/i18n/vida-baglantisi.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

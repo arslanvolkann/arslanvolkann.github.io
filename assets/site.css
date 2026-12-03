@@ -908,6 +908,130 @@ dialog.prtdlg{width:min(calc(100vw - 16px),440px)}
 .atfile{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin:6px 0 2px}.atfile .atsheet{display:inline-flex;gap:6px;align-items:center;margin:0}
 .utagf .tagf{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:4px 0 8px}.utagf .tagf .lab{font-size:13px;color:var(--ink2)}.sftag{display:inline-flex;gap:6px;align-items:center;margin:4px 0 0;font-size:13px}
 
+/* Basit mod: sekme satırının sağında Basit / Tam anahtarı (başlık satırı daralmaz); basit modda yalnız ana girdiler ve kısa sonuç (hesap aynı) */
+.tabsrow{display:flex;align-items:center;gap:8px;border-top:1px solid var(--line2);position:relative}
+/* v3.1 B9: sekme şeridi taşınca (dar ekran, uzun dil) kaydırılabildiği belli olsun: kenar solmasına ek ok işareti (yalnız görsel; --msw anahtar genişliği, tabsOvl yazar) */
+.tabsrow[data-ovl~="r"]::after,.tabsrow[data-ovl~="l"]::before{position:absolute;top:0;bottom:0;width:16px;display:flex;align-items:center;justify-content:center;color:var(--accent);font-size:20px;font-weight:700;line-height:1;pointer-events:none}
+.tabsrow[data-ovl~="r"]::after{content:"›";right:var(--msw,0px)}
+.tabsrow[data-ovl~="l"]::before{content:"‹";left:0}
+.tabsrow>.tabs{flex:1 1 auto;min-width:0;border-top:0}
+.modesw{display:inline-flex;align-items:stretch;border:0;outline:1px solid var(--line);outline-offset:-1px;border-radius:6px;overflow:hidden;flex:none;margin:0}   /* v3.1 B9: çerçeve outline ile (kapsayıcı 44 px, düğmeler ≥ 44×44) */
+.modesw button{min-height:44px;min-width:44px;padding:0 10px;background:transparent;border:0;color:var(--ink2);font-size:13px;font-weight:500;cursor:pointer}
+.modesw button+button{border-left:1px solid var(--line)}
+.modesw button[aria-checked="true"]{background:var(--accent);color:var(--accent-ink);font-weight:600}
+.modesw button:not([aria-checked="true"]):hover{background:var(--surface2);color:var(--ink)}
+.modesw button:focus-visible{outline-offset:-3px}
+@media (max-width:420px){.modesw button{padding:0 7px;font-size:12.5px}}
+@media (max-width:359px){.tabsrow>.tabs button{padding:0 5px}.modesw button{padding:0 5px;font-size:12px}}   /* v3.1 B9: 320 px'te iki sekme (Basit) sığsın */
+@media print{.tabsrow{border-top:0}.modesw{display:none !important}}
+#app[data-mode="simple"] .smhide{display:none !important}
+#app[data-mode="simple"] #tabCmp,#app[data-mode="simple"] #tabAdh,#app[data-mode="simple"] #tabDb,#app[data-mode="simple"] #tabFx,#app[data-mode="simple"] .grp.scn{display:none !important}
+.smtag{display:none}
+#app[data-mode="simple"] .fld.smerr .smtag{display:inline;margin-left:6px;font-size:11px;font-weight:600;color:var(--warn);background:var(--warn-bg);border-radius:4px;padding:0 5px}
+.smdiff{margin:0 0 10px}
+.smd{border:1px solid var(--warn);border-left-width:4px;border-radius:6px;background:var(--warn-bg);color:var(--ink);padding:0 10px}
+.smd>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:6px;font-weight:600;color:var(--warn);list-style:none}
+.smd>summary::-webkit-details-marker{display:none}
+.smd>summary::before{content:"▸";flex:none;transition:transform .12s}   /* v3.1 B7: açılır işareti (flex özetinde tarayıcı oku çıkmaz); gap: "⚠" ile metin arası */
+.smd[open]>summary::before{transform:rotate(90deg)}
+.smd .hint{margin:0 0 6px}
+.smdl{margin:0 0 6px;padding-left:18px;font-size:13px}
+.smdl li{margin:2px 0;overflow-wrap:anywhere}
+.smdl .smdd{color:var(--ink2)}
+.smdline{color:var(--warn)}
+.smk{list-style:none;margin:0;padding:0}
+.smk>li{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:8px;align-items:start;padding:10px 0;border-top:1px solid var(--line2)}
+.smk>li:first-child{border-top:0}
+.smk .no{font-family:var(--mono);font-size:13px;color:var(--ink2);padding-top:2px}
+.smk .lbl{font-weight:500}
+.smk .val{font-size:14px;overflow-wrap:anywhere;margin-top:1px}
+.smk .chip{font-size:12px;margin-top:1px}
+.smwhy{margin:8px 0 0;font-size:13.5px}
+@media print{
+  .smdiff,.smdline .lnk,.smto{display:none !important}   /* v3.1 B6: "Tam moda geç" paragrafı basımda yer tutmaz */
+  .smchk{break-inside:avoid}
+  .smprow td,.smprow th{font-style:italic}
+  #app[data-mode="simple"] .draw .robli:not([hidden]){display:block !important}   /* basit mod basımında dayanıklı h satırı da basılır (kullanıcı 2026-12-03) */
+  /* v3.1 B6: basit mod basımı tek sayfa (rapor başlığı ve gizli ayar satırlarıyla da): ana kontrol satırları ve başlık sıkı */
+  #app[data-mode="simple"] #printTitle{font-size:15pt;margin:0 0 2px}
+  #app[data-mode="simple"] .smk>li{padding:2px 0;gap:6px}
+  #app[data-mode="simple"] #results .smchk{padding-top:6px;padding-bottom:6px}
+  #app[data-mode="simple"] .smk .lbl{font-size:9.5pt}
+  #app[data-mode="simple"] .smk .val{font-size:8.5pt;line-height:1.2}
+  #app[data-mode="simple"] .smk .lbl{line-height:1.2}
+  #app[data-mode="simple"] .smchk h2{margin-bottom:2px}
+  #app[data-mode="simple"] .smk .chip{font-size:8pt}
+  #app[data-mode="simple"] .smwhy{margin:4px 0 0;font-size:9pt}
+  #app[data-mode="simple"] .draw li{line-height:1.25}
+}
+
+/* v3.1 kullanılabilirlik (ilk kullanıcı incelemesi) */
+#verdict>.vlab{display:flex;justify-content:space-between;align-items:center;gap:4px 10px;flex-wrap:wrap;min-height:26px}   /* sabit yükseklik: örnek işareti kalkınca kart içeriği kaymaz */
+.exband{font-size:12px;line-height:inherit;padding:0 8px;border:1px dashed var(--line);border-radius:999px;background:var(--surface2);color:var(--ink2);text-transform:none;letter-spacing:0}   /* #12 örnek tasarım işareti (etiket satırında) */
+.needbox{margin:8px 0;padding:8px 12px;border-left:4px solid var(--fail);background:var(--surface2);border-radius:4px}   /* #1 h ≥ d hedefi */
+.needbox p{margin:3px 0}
+.recgo{margin:8px 0 0}
+.smrec{margin-top:10px;border-top:1px solid var(--line2);padding-top:6px}
+.smrec .recs{margin-top:4px}
+.smcmp{margin:8px 0 0}
+.smk .val .k{color:var(--ink2)}
+.cmpscope{margin:4px 0 6px;color:var(--ink2)}
+.scnchip{font-size:12px;margin-left:4px;vertical-align:1px}
+.tip{text-decoration:underline dotted;text-decoration-color:var(--ink2);text-underline-offset:2px;cursor:help}   /* #10 terim ipucu */
+.tip .tip{text-decoration:none}
+details.grp .gsum{display:none;font-weight:400;font-size:12px;color:var(--ink2);margin-right:8px}   /* #11 kapalı grup özeti */
+details.grp:not([open]) .gsum{display:inline}
+@media (min-width:900px){
+  #app[data-view="cmp"] .wrap{max-width:1120px}   /* #28: başlık ve sekme çubuğu sabit genişlik, yalnız içerik genişler */
+  #app[data-view="cmp"] main.wrap{max-width:none}
+  #outPane.more::after{content:"";position:sticky;bottom:0;display:block;height:30px;margin-top:-30px;background:linear-gradient(to bottom,transparent,var(--bg));pointer-events:none}   /* #16 yapışkan panelin altında devamı var (gölge) */
+}
+@media (min-width:1400px){#app[data-view="cmp"] .wrap{max-width:1440px}#app[data-view="cmp"] main.wrap{max-width:none}}
+@media print{#drawCopyMsg,.exband,.recgo,.smcmp,.smrec,.needbox .lnk{display:none !important}#outPane.more::after{display:none}}   /* #29 */
+/* v3.1 kullanılabilirlik #27 (kullanıcı onaylı): ekranda gövde metni ≥ 14 px, yardımcı metin ≥ 12 px (basım kuralları ayrı, değişmez) */
+@media screen{
+  .note-line,.recs .rh,.nnote{font-size:14px}
+  .fld .opt,.prtdlg .opt,.ubadge,#adhLoadSt .ubadge,.govb,.bord,.seltag,.thmk,.apx,.scn-card .sc-l,table.ct thead tr.g th,table.ct .helper,table.ct.torn-t th,table.ct.torn-t td,table.ct.torn-t .mut,#app[data-mode="simple"] .fld.smerr .smtag,.gsum{font-size:12px !important}
+}
+/* v3.1 adım adım giriş (sihirbaz); .card / details.grp kullanılmaz (Yılbaşı karı kapak koymasın) */
+.wzbtn{display:inline-flex;align-items:center;gap:6px;min-height:44px;min-width:44px;padding:0 10px;flex:none;border:0;outline:1px solid var(--line);outline-offset:-1px;border-radius:6px;background:transparent;color:var(--ink2);font-size:13px;font-weight:500;cursor:pointer}
+.wzbtn:hover{background:var(--surface2);color:var(--ink)}
+.wzbtn:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+@media (max-width:599px){.wzbtn .wzt{display:none}.wzbtn{padding:0}.wzbtn svg{margin:auto}}
+@media (max-width:420px){.wzbtn{display:none}}   /* telefonda sekme sığması korunur (B9); Girdiler başındaki "Adım adım" bağlantısı ve örnek işaretindeki bağlantı kalır */
+.inhr{display:inline-flex;gap:14px;flex-wrap:wrap;justify-content:flex-end}
+.exband .lnk{font-size:12px;margin-left:4px;min-height:22px;padding:0 2px;line-height:22px}
+dialog.wzdlg{width:min(calc(100vw - 16px),640px);display:none;flex-direction:column}
+dialog.wzdlg[open]{display:flex}
+.wz-b{flex:1 1 auto;overflow:auto;min-height:0}
+.wz-steps{list-style:none;margin:0 0 8px;padding:0;display:flex;flex-wrap:wrap;gap:4px}
+.wz-st{min-height:44px;padding:0 10px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--ink2);font-size:13px;cursor:pointer}
+.wz-st .wz-n{display:inline-block;min-width:20px;height:20px;line-height:20px;border-radius:50%;background:var(--surface2);text-align:center;font-weight:600}
+.wz-st.on{border-color:var(--accent);color:var(--ink);font-weight:600}.wz-st.on .wz-n{background:var(--accent);color:var(--accent-ink)}
+.wz-st.done .wz-n{background:var(--ok-bg);color:var(--ok)}
+.wz-st[aria-disabled="true"]{opacity:.5;cursor:not-allowed}
+.wz-prog{display:none;height:4px;background:var(--surface2);border-radius:2px;margin:0 0 8px}.wz-prog span{display:block;height:100%;background:var(--accent);border-radius:2px}
+#wzStepH{margin:4px 0 2px;font-size:1rem}
+.wz-alert{margin:6px 0;padding:6px 10px;border-radius:6px;background:var(--fail-bg);color:var(--fail);font-size:14px}
+.wz-alert[hidden]{display:none}
+.wzfld[hidden]{display:none}
+.wzfld{margin:10px 0}
+.wzres{padding:8px 0}.wzres .big{font-size:18px;font-weight:700}.wzres.v-ok .big{color:var(--ok)}.wzres.v-warn .big{color:var(--warn)}.wzres.v-fail .big{color:var(--fail)}
+.wzchk{margin-top:8px}.wzchk h2{font-size:15px;margin:6px 0}
+.wz-sc{margin-top:12px}
+.wz-apply{margin-top:10px;flex-wrap:wrap}
+.wz-foot{position:sticky;bottom:0;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 14px;background:var(--surface);border-top:1px solid var(--line)}
+.wz-foot .wz-sp{flex:1}
+.wz-foot .btn,.wz-foot .lnk{min-height:44px}
+.wz-conf{margin:0 14px 8px;padding:10px 12px;border:1px solid var(--warn);border-left-width:4px;border-radius:6px;background:var(--warn-bg)}
+.wz-conf[hidden]{display:none}.wz-conf p{margin:0 0 6px}
+@media (max-width:600px){
+  dialog.wzdlg{width:100vw;height:100vh;height:100dvh}
+  .wz-steps{display:none}.wz-prog{display:block}
+  .wz-foot [data-wzapply]{flex:1 1 40%}
+}
+@media print{.wzbtn,#wzLink,.exband [data-wz],#wzUndoBar{display:none !important}}
+
 /* ---- Kişisel site: uygulama style.css'inin üstüne (tema değişkenleri, kartlar, başlık, tema menüsü, yılbaşı kapakları ortak) ---- */
 html{scroll-behavior:smooth;scroll-padding-top:calc(var(--hdr, 100px) + 12px)}
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}

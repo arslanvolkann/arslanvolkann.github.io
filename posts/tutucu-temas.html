@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lens tutucunun köşesi neden önemli? — Volkan Arslan</title>
+<meta name="description" content="When a lens is clamped with a threaded retaining ring, the stress in the glass is not set by the preload alone; the geometry with which the ring touches the lens changes a great deal. The difference between sharp-corner, tangent, toroidal and spherical contact, and a quick way to estimate it.">
+<meta name="author" content="Volkan Arslan">
+<meta property="og:title" content="Lens tutucunun köşesi neden önemli? — Volkan Arslan">
+<meta property="og:description" content="When a lens is clamped with a threaded retaining ring, the stress in the glass is not set by the preload alone; the geometry with which the ring touches the lens changes a great deal. The difference between sharp-corner, tangent, toroidal and spherical contact, and a quick way to estimate it.">
+<meta property="og:type" content="article">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d5b88'/%3E%3Ctext x='16' y='21.5' font-family='Arial,sans-serif' font-size='14' font-weight='700' fill='%23fff' text-anchor='middle'%3EVA%3C/text%3E%3C/svg%3E">
+<script>try{var __q=new URLSearchParams(location.search),__qt=__q.get("t"),__ql=__q.get("l");if(__qt&&/^(system|light|dark|holiday)$/.test(__qt))localStorage.setItem("va-site-tema",__qt);if(__ql&&/^(en|tr|de)$/.test(__ql))localStorage.setItem("athermal-bag-hesabi-v14-dil",__ql);if(__qt||__ql){__q.delete("t");__q.delete("l");var __s=__q.toString();history.replaceState(null,"",location.pathname+(__s?"?"+__s:"")+location.hash)}}catch(e){}</script>
+<script>try{var __t=localStorage.getItem("va-site-tema");if(__t===null){var __sd=new Date(),__sm=__sd.getMonth(),__sg=__sd.getDate();if((__sm===11&&__sg>=15)||(__sm===0&&__sg<=6))__t="holiday"}if(__t==="light"||__t==="dark"||__t==="holiday"){document.documentElement.setAttribute("data-theme",__t);var __v=false;if(__t==="holiday"){var __s=JSON.parse(localStorage.getItem("athermal-bag-hesabi-v14-yilbasi")||"{}").variant,__d=new Date(),__h=__d.getHours()+__d.getMinutes()/60;__v=__s==="day"||(__s!=="night"&&((__h>=6&&__h<9.5?(__h-6)/5.25:(__h>=9.5&&__h<15?1:(__h>=15&&__h<16.5?1-(__h-15)/0.75:0)))>=0.5))}if(__v)document.documentElement.setAttribute("data-hol-var","day");document.documentElement.style.colorScheme=__t==="holiday"?(__v?"light":"dark"):__t}}catch(e){}try{var __l=null;try{__l=localStorage.getItem("athermal-bag-hesabi-v14-dil")}catch(e){}if(__l!=="tr"&&__l!=="de"&&__l!=="en"){var __a=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||""];__l="en";for(var __i=0;__i<__a.length;__i++){var __p=String(__a[__i]||"").slice(0,2).toLowerCase();if(__p==="tr"||__p==="de"||__p==="en"){__l=__p;break}}}document.documentElement.setAttribute("lang",__l)}catch(e){document.documentElement.setAttribute("lang","en")}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<div id="app" class="site" data-page="post">
+  <a class="skip" href="#main">İçeriğe geç</a>
+  <header class="top">
+    <div class="wrap">
+      <div class="row1">
+        <div>
+          <h1><a class="brand" href="../index.html" translate="no"><span class="mono" aria-hidden="true">VA</span>Volkan Arslan</a></h1>
+        </div>
+        <div class="hdrR">
+          <div class="themebox langbox" translate="no">
+            <button type="button" class="themebtn langbtn" id="langBtn" aria-haspopup="true" aria-expanded="false" aria-controls="langMenu" aria-label="Language / Dil: English">EN</button>
+            <div class="thememenu langmenu" id="langMenu" role="radiogroup" aria-label="Language / Dil" hidden>
+              <button type="button" role="radio" aria-checked="true" data-lang-opt="en" lang="en">English</button>
+              <button type="button" role="radio" aria-checked="false" data-lang-opt="de" lang="de">Deutsch</button>
+              <button type="button" role="radio" aria-checked="false" data-lang-opt="tr" lang="tr">Türkçe</button>
+            </div>
+          </div>
+          <div class="themebox">
+            <button type="button" class="themebtn" id="themeBtn" aria-haspopup="true" aria-expanded="false" aria-controls="themePop" aria-label="Tema: Sistem"><span id="themeIco" aria-hidden="true"></span></button>
+            <div class="thememenu" id="themePop" hidden>
+              <div id="themeMenu" role="radiogroup" aria-label="Tema">
+                <button type="button" role="radio" aria-checked="true" data-theme-opt="system">Sistem</button>
+                <button type="button" role="radio" aria-checked="false" data-theme-opt="light">Açık</button>
+                <button type="button" role="radio" aria-checked="false" data-theme-opt="dark">Koyu</button>
+                <button type="button" role="radio" aria-checked="false" data-theme-opt="holiday">Yılbaşı<span class="seas" hidden> (sezon: otomatik)</span></button>
+              </div>
+              <div id="holMenuX" class="thx" hidden>
+                <button type="button" id="holRunBtn" aria-pressed="true">Karı durdur</button>
+                <button type="button" id="holSetBtn" aria-haspopup="dialog">Yılbaşı efektleri…</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <nav class="tabs sitenav" aria-label="Site">
+        <a href="../index.html" data-nav="home">Yazılar</a>
+        <a href="../tools.html" data-nav="tools"><span class="tm">Araçlar</span><span class="td">Hesaplama araçları</span></a>
+        <a href="../about.html" data-nav="about">Hakkımda</a>
+        <a href="../license.html" data-nav="license">Lisans</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap site-main" id="main">
+    <div role="tabpanel" id="sitePane" aria-label="İçerik">
+    <div class="site-stack">
+      <article class="card post" aria-labelledby="postTitle">
+        <p class="post-back"><a href="../index.html">← Tüm yazılar</a></p>
+        <p class="pc-meta"><span class="tag">Opto-mekanik</span> <span class="tag">Lens montajı</span> <span class="tag">Temas gerilmesi</span> <span class="pc-date">Aralık 2026</span></p>
+        <h2 class="post-title" id="postTitle">Lens tutucunun köşesi neden önemli?</h2>
+
+        <h3>Ön yük nereye gider?</h3>
+
+        <p>Tutucu halka, lensi yuvasına bastırmak için eksenel bir ön yük uygular. Bu yük, halkanın lense değdiği dar bir çember boyunca dağılır. Temas alanı ne kadar darsa camdaki basma gerilmesi o kadar büyür. Bu yüzden aynı ön yük, temasın biçimine göre çok farklı gerilmeler doğurur.</p>
+
+        <figure class="post-fig"><img src="../assets/tutucu-temas.svg" alt="Dışbükey lens yüzeyinde dört temas biçimi, yarım kesit: 1 keskin köşe (R → 0), 2 teğet (konik), 3 toroidal (R_T; eğrilik merkezi halkanın içinde), 4 küresel (R = R_lens; temas bir şerit). F ön yük, y temas yüksekliği." loading="lazy"><figcaption>Dışbükey lens yüzeyinde dört temas biçimi, yarım kesit: 1 keskin köşe (R → 0), 2 teğet (konik), 3 toroidal (R_T; eğrilik merkezi halkanın içinde), 4 küresel (R = R_lens; temas bir şerit). F ön yük, y temas yüksekliği.</figcaption></figure>
+
+        <h3>Dört temas biçimi</h3>
+
+        <ul>
+          <li>Keskin köşe: Halkanın köşesi doğrudan lens yüzeyine değer. Üretimi ve toleranslandırması en kolay biçimdir, ama camda yüksek yerel gerilme oluşturur. Pratikte tam keskin bir köşe yoktur; iyi atölye uygulamasıyla işlenmiş bir köşenin yarıçapı genellikle 0.05 mm mertebesinde kabul edilir (Schwertz 2010, s.14).</li>
+
+          <li>Teğet temas: Halkanın konik yüzeyi lensin dışbükey yüzeyine teğet değer. Gerilme belirgin biçimde düşer ve üretimi görece kolaydır, ama içbükey yüzeyde kullanılamaz (Field Guide to Optomechanical Design and Analysis, s.61).</li>
+
+          <li>Toroidal temas: Halkanın kenarına kontrollü bir yarıçap verilir. Bu yuvarlatılmış kenar hemen her zaman dışbükeydir, yani eğrilik merkezi halkanın içindedir; içbükey bir lens yüzeyine de yalnız dışbükey bir toroid değebilir (Yoder, Mounting Optics in Optical Instruments, 2002, Bölüm 11.3.3, s.380). Dışbükey ve içbükey yüzeylerde kullanılabilir ve keskin köşeye göre gerilmeyi azalttığı için kaliteli montajlarda yaygındır (Field Guide, s.60).</li>
+
+          <li>Küresel temas: Halkanın temas yüzeyi lens yüzeyiyle aynı yarıçapta işlenir; yük dar bir çizgi yerine geniş bir halka alana yayılır ve gerilme çoğunlukla ihmal edilecek kadar küçüktür. Ancak yarıçaplar yakından eşleşmezse temas yine dar bir alana, hatta bir çizgiye iner (Yoder, Bölüm 11.3.4, s.381). En düşük gerilmeyi veren ama üretimi ve toleranslandırması en zor, dolayısıyla en pahalı seçenektir (Field Guide, s.61).</li>
+
+        </ul>
+        <p>Yoder'in karşılaştırması farkın büyüklüğünü gösteriyor: aynı ön yük ve aynı lens yüzeyi için eksenel temas gerilmesi keskin köşede her zaman diğer biçimlerden belirgin biçimde yüksektir. Önerisi, dışbükey yüzeylerde teğet temas, içbükey yüzeylerde yaklaşık 0.5R yarıçaplı toroidal temas kullanmaktır (Yoder, Bölüm 11, s.383); yuvarlatmanın önerilen en küçük yarıçapı dışbükey yüzeyde 10R, içbükey yüzeyde 0.5R (s.384). Kitaptaki bir örnekte teğet temas, keskin köşeye göre tepe gerilmesini yaklaşık 95 kat düşürüyor (aynı kaynak, Örnek 11.3, s.379–380); toroidal temasta da gerilme keskin köşeye göre belirgin biçimde düşüyor (Örnek 11.4, s.380–381).</p>
+
+        <h3>Kısa yol: keskin köşede tepe gerilmesi</h3>
+
+        <p>Keskin köşeli bir tutucuda camdaki en büyük eksenel basma gerilmesi yaklaşık olarak şöyle tahmin edilir (Schwertz 2010, s.14):</p>
+
+        <p>σ_A ≈ 0.4 · √( F · E / (2π · y · R) )</p>
+
+        <p>Burada F tutucunun ön yükü, E tutucu malzemesinin elastisite modülü, y halkanın lense değdiği yükseklik (eksenden uzaklık), R köşe yarıçapıdır. Bu tahmin cam ve metalin elastisite modüllerinin birbirine yakın olduğunu varsayar; örneğin alüminyum 6061 tutucu ile N-BK7 lens için hata %8'in altındadır. Modüller çok farklıysa ya da lens yarıçapı uç değerlerdeyse tam analiz gerekir (aynı kaynak).</p>
+
+        <p>Formül bir şeyi açıkça gösteriyor: gerilme köşe yarıçapının kareköküyle ters orantılı. Köşe yarıçapını büyütmek, yani toroidal bir temasa geçmek, gerilmeyi doğrudan düşürür.</p>
+
+        <h3>Basma zararsız mı?</h3>
+
+        <p>Camın basma dayanımı çekme dayanımından çok yüksektir; kaba bir kurala göre cam yaklaşık 345 MPa basmaya dayanır (Schwertz 2010, s.12 ve s.14). Ama temas basması çevresinde bir çekme bölgesi de oluşturur (Kasunic, Optomechanical Systems Engineering, Denk. 6.7, s.120). Tutucu halkalar için deneyim ve veriler bu çekme alanının performansı etkilemeyecek kadar küçük olduğunu gösteriyor (Field Guide, s.61); asıl dikkat edilmesi gereken, keskin köşenin yüzeyde iz ve çizik bırakarak camın dayanımını düşürmesidir (Kasunic, s.129).</p>
+
+        <h3>Sırada ne var?</h3>
+
+        <p>Tutucu halkanın temas gerilmesi, pencerelerde basınç farkından doğan gerilme ve şekil bozulması, gerekli ön yük ve bunun torka çevrilmesi gibi hesapları bir arada yapan yeni bir hesap aracı hazırlanıyor. Hazır olduğunda araçlar sayfasında yer alacak.</p>
+        <div class="btnrow"><a class="btn" href="../tools.html">Hesaplama araçları</a></div>
+
+        <h3>Kaynaklar</h3>
+
+        <ul>
+          <li>K. Schwertz, Useful Estimations and Rules of Thumb for Optomechanics, University of Arizona, 2010.</li>
+
+          <li>K. Schwertz, J. H. Burge, Field Guide to Optomechanical Design and Analysis, SPIE Press, 2012.</li>
+
+          <li>P. R. Yoder, Jr., Mounting Optics in Optical Instruments, SPIE Press, 2002, Bölüm 11.</li>
+
+          <li>K. J. Kasunic, Optomechanical Systems Engineering, Wiley, 2015, Bölüm 6.</li>
+
+        </ul>
+      </article>
+    </div>
+    </div>
+  </main>
+  <footer class="wrap">
+    <p><span translate="no">© 2026 Volkan Arslan</span> · <a href="../license.html">Lisans</a> · <a href="https://www.linkedin.com/in/arslanvolkan" target="_blank" rel="noopener noreferrer">LinkedIn</a> · <a href="#" class="site-mail">e-posta</a></p>
+    <p>Temayı sağ üstteki menüden değiştirebilirsiniz. Yılbaşı temasında kar topu, kardan adam, süsler ve iki kedi var.</p>
+  </footer>
+</div>
+<script src="../assets/i18n/tutucu-temas.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

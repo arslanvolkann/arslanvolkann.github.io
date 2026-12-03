@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" font-family="Inter, Arial, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Lens, bond and cell cross-section with the four checks</title>
+  <style>
+    .lbl{font-size:15px;fill:#1f2937}
+    .sym{font-size:17px;font-style:italic;fill:#1f2937}
+    .num{font-size:15px;font-weight:700;fill:#fff}
+    .dim{stroke:#374151;stroke-width:1.2;fill:none}
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#374151"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#dc2626"/></marker>
+    <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="#9ca3af" stroke-width="2"/></pattern>
+  </defs>
+  <rect width="760" height="400" fill="#ffffff"/>
+  <!-- optik ekseni -->
+  <line x1="100" y1="22" x2="100" y2="378" stroke="#9ca3af" stroke-dasharray="10 5 2 5"/>
+  <!-- lens (yarım kesit, üst) -->
+  <path d="M100 58 Q225 60 300 140 L300 260 Q225 340 100 342 Z" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <!-- bağ (üst ve alt pad) -->
+  <rect x="300" y="160" width="34" height="80" fill="#fde68a" stroke="#b45309" stroke-width="2"/>
+  <!-- yuva -->
+  <rect x="334" y="120" width="70" height="160" fill="url(#hatch)" stroke="#374151" stroke-width="2"/>
+  <!-- malzeme sembolleri -->
+  <text class="sym" x="170" y="205">α<tspan font-size="12" dy="4">o</tspan></text>
+  <text class="sym" x="355" y="205" fill="#111827">α<tspan font-size="12" dy="4">c</tspan></text>
+  <text class="sym" x="304" y="154" font-size="15">α<tspan font-size="12" dy="4">b</tspan></text>
+  <!-- h ölçüsü -->
+  <line class="dim" x1="300" y1="92" x2="300" y2="136"/><line class="dim" x1="334" y1="92" x2="334" y2="116"/>
+  <line class="dim" x1="270" y1="98" x2="298" y2="98" marker-end="url(#a)"/><line class="dim" x1="364" y1="98" x2="336" y2="98" marker-end="url(#a)"/>
+  <text class="sym" x="311" y="86">h</text>
+  <!-- 1: çözüm -->
+  <circle cx="460" cy="70" r="13" fill="#2563eb"/><text class="num" x="455" y="75">1</text>
+  <text class="sym" x="482" y="76">h = r<tspan font-size="12" dy="4">o</tspan><tspan dy="-4">(α</tspan><tspan font-size="12" dy="4">c</tspan><tspan dy="-4"> − α</tspan><tspan font-size="12" dy="4">o</tspan><tspan dy="-4">) / (α</tspan><tspan font-size="12" dy="4">b</tspan><tspan dy="-4"> − α</tspan><tspan font-size="12" dy="4">c</tspan><tspan dy="-4">) &gt; 0</tspan></text>
+  <!-- 2: cam kırılma -->
+  <circle cx="460" cy="150" r="13" fill="#2563eb"/><text class="num" x="455" y="155">2</text>
+  <text class="sym" x="482" y="156">P<tspan font-size="12" dy="4">f</tspan><tspan dy="-4"> = 1 − exp[−(σ/σ</tspan><tspan font-size="12" dy="4">0</tspan><tspan dy="-4">)</tspan><tspan font-size="12" dy="-8">m</tspan><tspan dy="8">] ≤ P</tspan><tspan font-size="12" dy="4">f,max</tspan></text>
+  <line class="dim" x1="447" y1="152" x2="200" y2="150" marker-end="url(#a)"/>
+  <!-- 3: camda çekme -->
+  <circle cx="460" cy="230" r="13" fill="#2563eb"/><text class="num" x="455" y="235">3</text>
+  <text class="sym" x="482" y="236">σ<tspan font-size="12" dy="4">t</tspan><tspan dy="-4"> ≈ (1 − 2ν)/3 · |σ</tspan><tspan font-size="12" dy="4">c</tspan><tspan dy="-4">|</tspan></text>
+  <line class="dim" x1="447" y1="232" x2="270" y2="236" marker-end="url(#a)"/>
+  <!-- 4: yapıştırıcı -->
+  <circle cx="460" cy="310" r="13" fill="#2563eb"/><text class="num" x="455" y="315">4</text>
+  <text class="sym" x="482" y="316">τ · K · SF ≤ τ<tspan font-size="12" dy="4">ult</tspan></text>
+  <line class="dim" x1="447" y1="308" x2="322" y2="236" marker-end="url(#a)"/>
+  <!-- basma okları (bağ → cam) -->
+  <line x1="298" y1="182" x2="266" y2="182" stroke="#dc2626" stroke-width="2.5" marker-end="url(#r)"/>
+  <line x1="298" y1="218" x2="266" y2="218" stroke="#dc2626" stroke-width="2.5" marker-end="url(#r)"/>
+</svg>

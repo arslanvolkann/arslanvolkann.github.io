@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bir yapıştırma tasarımını dört adımda girmek — Volkan Arslan</title>
+<meta name="description" content="The inputs that decide an athermal bond calculation follow a natural order: materials first, then geometry, then environment. The tool's step-by-step input window follows this order and ends with the decision, the thickness for the drawing and what to do next.">
+<meta name="author" content="Volkan Arslan">
+<meta property="og:title" content="Bir yapıştırma tasarımını dört adımda girmek — Volkan Arslan">
+<meta property="og:description" content="The inputs that decide an athermal bond calculation follow a natural order: materials first, then geometry, then environment. The tool's step-by-step input window follows this order and ends with the decision, the thickness for the drawing and what to do next.">
+<meta property="og:type" content="article">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d5b88'/%3E%3Ctext x='16' y='21.5' font-family='Arial,sans-serif' font-size='14' font-weight='700' fill='%23fff' text-anchor='middle'%3EVA%3C/text%3E%3C/svg%3E">
+<script>try{var __q=new URLSearchParams(location.search),__qt=__q.get("t"),__ql=__q.get("l");if(__qt&&/^(system|light|dark|holiday)$/.test(__qt))localStorage.setItem("va-site-tema",__qt);if(__ql&&/^(en|tr|de)$/.test(__ql))localStorage.setItem("athermal-bag-hesabi-v14-dil",__ql);if(__qt||__ql){__q.delete("t");__q.delete("l");var __s=__q.toString();history.replaceState(null,"",location.pathname+(__s?"?"+__s:"")+location.hash)}}catch(e){}</script>
+<script>try{var __t=localStorage.getItem("va-site-tema");if(__t===null){var __sd=new Date(),__sm=__sd.getMonth(),__sg=__sd.getDate();if((__sm===11&&__sg>=15)||(__sm===0&&__sg<=6))__t="holiday"}if(__t==="light"||__t==="dark"||__t==="holiday"){document.documentElement.setAttribute("data-theme",__t);var __v=false;if(__t==="holiday"){var __s=JSON.parse(localStorage.getItem("athermal-bag-hesabi-v14-yilbasi")||"{}").variant,__d=new Date(),__h=__d.getHours()+__d.getMinutes()/60;__v=__s==="day"||(__s!=="night"&&((__h>=6&&__h<9.5?(__h-6)/5.25:(__h>=9.5&&__h<15?1:(__h>=15&&__h<16.5?1-(__h-15)/0.75:0)))>=0.5))}if(__v)document.documentElement.setAttribute("data-hol-var","day");document.documentElement.style.colorScheme=__t==="holiday"?(__v?"light":"dark"):__t}}catch(e){}try{var __l=null;try{__l=localStorage.getItem("athermal-bag-hesabi-v14-dil")}catch(e){}if(__l!=="tr"&&__l!=="de"&&__l!=="en"){var __a=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||""];__l="en";for(var __i=0;__i<__a.length;__i++){var __p=String(__a[__i]||"").slice(0,2).toLowerCase();if(__p==="tr"||__p==="de"||__p==="en"){__l=__p;break}}}document.documentElement.setAttribute("lang",__l)}catch(e){document.documentElement.setAttribute("lang","en")}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<div id="app" class="site" data-page="post">
+  <a class="skip" href="#main">İçeriğe geç</a>
+  <header class="top">
+    <div class="wrap">
+      <div class="row1">
+        <div>
+          <h1><a class="brand" href="../index.html" translate="no"><span class="mono" aria-hidden="true">VA</span>Volkan Arslan</a></h1>
+        </div>
+        <div class="hdrR">
+          <div class="themebox langbox" translate="no">
+            <button type="button" class="themebtn langbtn" id="langBtn" aria-haspopup="true" aria-expanded="false" aria-controls="langMenu" aria-label="Language / Dil: English">EN</button>
+            <div class="thememenu langmenu" id="langMenu" role="radiogroup" aria-label="Language / Dil" hidden>
+              <button type="button" role="radio" aria-checked="true" data-lang-opt="en" lang="en">English</button>
+              <button type="button" role="radio" aria-checked="false" data-lang-opt="de" lang="de">Deutsch</button>
+              <button type="button" role="radio" aria-checked="false" data-lang-opt="tr" lang="tr">Türkçe</button>
+            </div>
+          </div>
+          <div class="themebox">
+            <button type="button" class="themebtn" id="themeBtn" aria-haspopup="true" aria-expanded="false" aria-controls="themePop" aria-label="Tema: Sistem"><span id="themeIco" aria-hidden="true"></span></button>
+            <div class="thememenu" id="themePop" hidden>
+              <div id="themeMenu" role="radiogroup" aria-label="Tema">
+                <button type="button" role="radio" aria-checked="true" data-theme-opt="system">Sistem</button>
+                <button type="button" role="radio" aria-checked="false" data-theme-opt="light">Açık</button>
+                <button type="button" role="radio" aria-checked="false" data-theme-opt="dark">Koyu</button>
+                <button type="button" role="radio" aria-checked="false" data-theme-opt="holiday">Yılbaşı<span class="seas" hidden> (sezon: otomatik)</span></button>
+              </div>
+              <div id="holMenuX" class="thx" hidden>
+                <button type="button" id="holRunBtn" aria-pressed="true">Karı durdur</button>
+                <button type="button" id="holSetBtn" aria-haspopup="dialog">Yılbaşı efektleri…</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <nav class="tabs sitenav" aria-label="Site">
+        <a href="../index.html" data-nav="home">Yazılar</a>
+        <a href="../tools.html" data-nav="tools"><span class="tm">Araçlar</span><span class="td">Hesaplama araçları</span></a>
+        <a href="../about.html" data-nav="about">Hakkımda</a>
+        <a href="../license.html" data-nav="license">Lisans</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap site-main" id="main">
+    <div role="tabpanel" id="sitePane" aria-label="İçerik">
+    <div class="site-stack">
+      <article class="card post" aria-labelledby="postTitle">
+        <p class="post-back"><a href="../index.html">← Tüm yazılar</a></p>
+        <p class="pc-meta"><span class="tag">Hesaplama araçları</span> <span class="tag">Opto-mekanik</span> <span class="tag">Yapıştırma</span> <span class="pc-date">Aralık 2026</span></p>
+        <h2 class="post-title" id="postTitle">Bir yapıştırma tasarımını dört adımda girmek</h2>
+
+        <h3>Neden adım adım?</h3>
+
+        <p>Bir hesap aracını ilk kez açan biri, ekranda bir örnek tasarım ve onlarca alan görür. Hangi alanın önemli olduğunu, hangisinin varsayılanla bırakılabileceğini bilmek için aracı biraz tanımak gerekir. Oysa bir yapıştırma tasarımının ilk sorusu basittir: bu malzemelerle, bu boyutlarda, bu ortamda iş olur mu?</p>
+
+        <p>Adım adım giriş bu soruya giden yolu dört adıma bölüyor. Her adımda yalnız o adımla ilgili alanlar, ne işe yaradıklarını anlatan kısa bir açıklama ve tipik değerler var.</p>
+
+        <figure class="post-fig"><img src="../assets/adim-adim.svg" alt="Adım adım girişin dört adımı: 1 malzemeler (α_o, α_b, α_c), 2 geometri (D, n × d), 3 ortam (T_min, T_c, T_max, şok g), 4 sonuç (karar, h ± Δh, ana kontroller). Kesikli çerçeve: tam görünümde isteğe bağlı beşinci adım (SF, K)." loading="lazy"><figcaption>Adım adım girişin dört adımı: 1 malzemeler (α_o, α_b, α_c), 2 geometri (D, n × d), 3 ortam (T_min, T_c, T_max, şok g), 4 sonuç (karar, h ± Δh, ana kontroller). Kesikli çerçeve: tam görünümde isteğe bağlı beşinci adım (SF, K).</figcaption></figure>
+
+        <h3>1. Malzemeler</h3>
+
+        <p>Optik, yuva ve yapıştırıcı seçilir. Bağ kalınlığını belirleyen şey bu üç malzemenin ısıl genleşme farkıdır; bu yüzden ilk adım budur. Her seçimin altında malzemenin kısa özeti görünür. Malzemenin sıcaklığa bağlı genleşme tablosu varsa bu belirtilir ve tablo grafikle açılıp görülebilir. Camın kırılma hesabında kullanılacak dayanım verisi seti, seçilen optiğe göre kendiliğinden belirlenir.</p>
+
+        <h3>2. Geometri</h3>
+
+        <p>Montaj tipi (pad ya da halka), optik çapı ve kalınlığı, pad sayısı ve çapı girilir. Optiğin kütlesi çap ve kalınlıktan hesaplanır; istenirse elle de girilebilir. Padlerin optik çevresine sığıp sığmadığı bu adımda denetlenir.</p>
+
+        <h3>3. Ortam</h3>
+
+        <p>Kür sıcaklığı, çalışma aralığının alt ve üst sıcaklıkları ve sistemin göreceği en büyük şok ivmesi girilir. Kür sıcaklığında bağın gerilmesiz olduğu kabul edilir; sıcaklık bu değerden uzaklaştıkça gerilmeler oluşur.</p>
+
+        <h3>4. Sonuç</h3>
+
+        <p>Son adımda girilen değerlerle hesaplanan sonuç görünür: genel karar, çizime yazılacak bağ kalınlığı ve toleransı, kararı belirleyen dört ana kontrol ve bir sorun varsa ilk öneriler. Örneğin pad çapı gereken kalınlık için küçükse, gereken kalınlık ve önerilen pad çapı yazılır; karşılaştırma tablosunda bu tasarımda geçen yapıştırıcılara tek tıkla gidilebilir. Tasarım istenirse senaryo olarak da kaydedilir.</p>
+
+        <p>Tam görünümde isteğe bağlı bir beşinci adım daha var: güvenlik katsayısı, gerilme yığılma katsayısı, kırılma olasılığı hedefi, dayanım verisi seti ve elle bağ kalınlığı. Bunlar çoğu tasarımda varsayılan değerleriyle bırakılabilir.</p>
+
+        <h3>Girilen değerler ne zaman uygulanır?</h3>
+
+        <p>Adımlar boyunca girilen değerler bir taslakta tutulur; ana ekrandaki tasarım değişmez. Son adımdaki "Basit görünümde aç" ya da "Tam görünümde aç" düğmesine basılınca hepsi tek seferde uygulanır, araç seçilen görünümde açılır ve kısa bir süre "Geri al" seçeneği görünür. Pencere iptal edilirse hiçbir şey değişmez; değişiklik yapılmışsa kapatmadan önce onay istenir.</p>
+
+        <p>Her adımda değerler, ana ekrandaki kurallarla denetlenir. Hatalı bir değer varsa bir sonraki adıma geçilmez ve hatalı alan gösterilir. Hesap, ana ekrandaki hesapla birebir aynıdır: adım adım girilen bir tasarım, aynı değerler elle girildiğinde çıkan sonucu verir.</p>
+
+        <h3>Nereden açılır?</h3>
+
+        <p>"Adım adım" düğmesi hem basit hem tam görünümde sekmelerin yanında duruyor; çok dar telefon ekranlarında düğme gizlenir, ama girdilerin başındaki "Adım adım" bağlantısı ve ilk açılıştaki bağlantı orada da çalışır. Araç ilk açıldığında ekranda örnek tasarım varken "Adım adım başla" bağlantısı da görünüyor. Pencere kendiliğinden açılmıyor; araç tanındıktan sonra doğrudan ana ekranda çalışmak da her zaman mümkün.</p>
+        <div class="btnrow"><a class="btn pri" href="../tools/athermal/index.html">Aracı aç</a><a class="btn" href="../tools.html">Hesaplama araçları</a></div>
+      </article>
+    </div>
+    </div>
+  </main>
+  <footer class="wrap">
+    <p><span translate="no">© 2026 Volkan Arslan</span> · <a href="../license.html">Lisans</a> · <a href="https://www.linkedin.com/in/arslanvolkan" target="_blank" rel="noopener noreferrer">LinkedIn</a> · <a href="#" class="site-mail">e-posta</a></p>
+    <p>Temayı sağ üstteki menüden değiştirebilirsiniz. Yılbaşı temasında kar topu, kardan adam, süsler ve iki kedi var.</p>
+  </footer>
+</div>
+<script src="../assets/i18n/adim-adim.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>
