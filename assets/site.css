@@ -21,7 +21,7 @@
 /* açık tema açıkça seçildiyse (sistem koyu olsa da) tüm değişkenler yeniden yazılır: tarayıcıdaki iç içe medya/:not işleme farklarına bağlı kalmaz */
 :root[data-theme="light"]{
 
-  color-scheme: light;
+  color-scheme: only light;
   --bg:#f2f4f6; --surface:#ffffff; --surface2:#e9edf1; --ink:#15202b; --ink2:#46535f; --line:#cfd7de; --line2:#e1e6ea; --field-line:#7d8a96; --ph:#5d6a76;
   --accent:#1d5b88; --accent-ink:#ffffff; --focus:#0b63c4;
   --ok:#14683a; --ok-bg:#e1f2e7; --warn:#7f5200; --warn-bg:#fcefcf; --fail:#a1242a; --fail-bg:#fae3e2;
@@ -49,7 +49,7 @@
 }
 /* Yılbaşı "karlı gün" varyantı: aynı jeton adları, ayrı blok; seçim ayarlar panelinden (data-hol-var="day") */
 :root[data-theme="holiday"][data-hol-var="day"]{
-  color-scheme: light;
+  color-scheme: only light;
   --bg:#e4edf7; --surface:#f8fbff; --surface2:#e6eef8; --ink:#14202e; --ink2:#415163; --line:#b5c5d8; --line2:#d3deea; --field-line:#6a7e96; --ph:#51627a;
   --accent:#1a5a91; --accent-ink:#ffffff; --focus:#0b63c4;
   --ok:#14683a; --ok-bg:#e1f2e7; --warn:#7f5200; --warn-bg:#fcefcf; --fail:#a1242a; --fail-bg:#fae3e2;

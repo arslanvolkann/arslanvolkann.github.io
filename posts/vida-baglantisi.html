@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="color-scheme" content="light dark">
+<meta name="darkreader-lock">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Bir vidayı sıkınca ne olur? — Volkan Arslan</title>
 <meta name="description" content="In an opto-mechanical assembly a bolt is a spring that presses the parts together. The real design question is not whether the bolt breaks but whether the preload stays sufficient under shock and temperature: the parts must not separate or slip. Preload, load sharing and the uncertainty of tightening torque.">
@@ -11,7 +13,7 @@
 <meta property="og:type" content="article">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d5b88'/%3E%3Ctext x='16' y='21.5' font-family='Arial,sans-serif' font-size='14' font-weight='700' fill='%23fff' text-anchor='middle'%3EVA%3C/text%3E%3C/svg%3E">
 <script>try{var __q=new URLSearchParams(location.search),__qt=__q.get("t"),__ql=__q.get("l");if(__qt&&/^(system|light|dark|holiday)$/.test(__qt))localStorage.setItem("va-site-tema",__qt);if(__ql&&/^(en|tr|de)$/.test(__ql))localStorage.setItem("athermal-bag-hesabi-v14-dil",__ql);if(__qt||__ql){__q.delete("t");__q.delete("l");var __s=__q.toString();history.replaceState(null,"",location.pathname+(__s?"?"+__s:"")+location.hash)}}catch(e){}</script>
-<script>try{var __t=localStorage.getItem("va-site-tema");if(__t===null){var __sd=new Date(),__sm=__sd.getMonth(),__sg=__sd.getDate();if((__sm===11&&__sg>=15)||(__sm===0&&__sg<=6))__t="holiday"}if(__t==="light"||__t==="dark"||__t==="holiday"){document.documentElement.setAttribute("data-theme",__t);var __v=false;if(__t==="holiday"){var __s=JSON.parse(localStorage.getItem("athermal-bag-hesabi-v14-yilbasi")||"{}").variant,__d=new Date(),__h=__d.getHours()+__d.getMinutes()/60;__v=__s==="day"||(__s!=="night"&&((__h>=6&&__h<9.5?(__h-6)/5.25:(__h>=9.5&&__h<15?1:(__h>=15&&__h<16.5?1-(__h-15)/0.75:0)))>=0.5))}if(__v)document.documentElement.setAttribute("data-hol-var","day");document.documentElement.style.colorScheme=__t==="holiday"?(__v?"light":"dark"):__t}}catch(e){}try{var __l=null;try{__l=localStorage.getItem("athermal-bag-hesabi-v14-dil")}catch(e){}if(__l!=="tr"&&__l!=="de"&&__l!=="en"){var __a=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||""];__l="en";for(var __i=0;__i<__a.length;__i++){var __p=String(__a[__i]||"").slice(0,2).toLowerCase();if(__p==="tr"||__p==="de"||__p==="en"){__l=__p;break}}}document.documentElement.setAttribute("lang",__l)}catch(e){document.documentElement.setAttribute("lang","en")}</script>
+<script>try{var __t=localStorage.getItem("va-site-tema");if(__t===null){var __sd=new Date(),__sm=__sd.getMonth(),__sg=__sd.getDate();if((__sm===11&&__sg>=15)||(__sm===0&&__sg<=6))__t="holiday"}if(__t==="light"||__t==="dark"||__t==="holiday"){document.documentElement.setAttribute("data-theme",__t);var __v=false;if(__t==="holiday"){var __s=JSON.parse(localStorage.getItem("athermal-bag-hesabi-v14-yilbasi")||"{}").variant,__d=new Date(),__h=__d.getHours()+__d.getMinutes()/60;__v=__s==="day"||(__s!=="night"&&((__h>=6&&__h<9.5?(__h-6)/5.25:(__h>=9.5&&__h<15?1:(__h>=15&&__h<16.5?1-(__h-15)/0.75:0)))>=0.5))}if(__v)document.documentElement.setAttribute("data-hol-var","day");document.documentElement.style.colorScheme=__t==="light"?"only light":(__t==="holiday"?(__v?"light":"dark"):__t);var __mc=document.querySelector('meta[name="color-scheme"]');if(__mc)__mc.content=__t==="light"?"only light":(__t==="holiday"?(__v?"light":"dark"):__t)}}catch(e){}try{var __l=null;try{__l=localStorage.getItem("athermal-bag-hesabi-v14-dil")}catch(e){}if(__l!=="tr"&&__l!=="de"&&__l!=="en"){var __a=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||""];__l="en";for(var __i=0;__i<__a.length;__i++){var __p=String(__a[__i]||"").slice(0,2).toLowerCase();if(__p==="tr"||__p==="de"||__p==="en"){__l=__p;break}}}document.documentElement.setAttribute("lang",__l)}catch(e){document.documentElement.setAttribute("lang","en")}</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="../assets/site.css">
 </head>
@@ -110,10 +112,10 @@
 
         <p>Ön gerilme sıkıldığı değerde de kalmaz. Vida ile sıkılan parçaların ısıl genleşme katsayıları farklıysa sıcaklık değiştikçe ön gerilme artar ya da azalır; örneğin çelik vida ile alüminyum parça. Yüzey pürüzlerinin ilk yükleme altında ezilmesi (oturma) ve zamanla gevşeme de bir miktar ön gerilme kaybettirir. NASA-STD-5020B en küçük ön gerilmeyi, başlangıç saçılımından bu kayıpları ve sıcaklık etkisini düşerek hesaplar (Denk. 1–2, Tablo 1).</p>
 
-        <h3>Sırada ne var?</h3>
+        <h3>Hesap aracı</h3>
 
-        <p>Bir flanşı birden çok vidayla tutan bağlantılarda şok yükünün vidalara dağılımını, ön gerilmeyi ve saçılımını, yük paylaşımını, vida ve diş dayanımını, ayrılma ve kayma kontrollerini ve sıkma torkunu bir arada hesaplayan yeni bir hesap aracı hazırlanıyor. Hazır olduğunda araçlar sayfasında yer alacak.</p>
-        <div class="btnrow"><a class="btn" href="../tools.html">Hesaplama araçları</a></div>
+        <p>Bir flanşı birden çok vidayla tutan bağlantılarda şok yükünün vidalara dağılımını, ön gerilmeyi ve saçılımını, yük paylaşımını, vida ve diş dayanımını, ayrılma ve kayma kontrollerini ve sıkma torkunu bir arada hesaplayan Cıvata Bağlantısı Hesabı araçlar sayfasında. Bir M4 flanş örneği ayrı bir yazıda adım adım hesaplanıyor.</p>
+        <div class="btnrow"><a class="btn pri" href="../tools/bolted-joint/index.html">Aracı aç</a><a class="btn" href="civata-sok-yuku.html">Örnek hesap yazısı</a></div>
 
         <h3>Kaynaklar</h3>
 

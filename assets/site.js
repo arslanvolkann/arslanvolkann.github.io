@@ -506,7 +506,7 @@ window.AthHoliday = (function () {
       for (var k in P.vars) css += "--" + k + ":" + P.vars[k] + ";";
       midStyle().textContent = "@media screen{html:root[data-theme=\"holiday\"][data-hol-mid]{" + css + "}" + HALO + "}"; html.setAttribute("data-hol-mid", "1");
     } else { html.removeAttribute("data-hol-mid"); var me = document.getElementById("holMid"); if (me) me.textContent = ""; }
-    try { html.style.colorScheme = d ? "light" : "dark"; var mc = document.querySelector('meta[name="color-scheme"]'); if (mc) mc.content = d ? "light" : "dark"; } catch (e) { /* yok say */ }
+    try { html.style.colorScheme = d ? "only light" : "dark"; var mc = document.querySelector('meta[name="color-scheme"]'); if (mc) mc.content = d ? "only light" : "dark"; } catch (e) { /* yok say */ }
     H.flake = d ? "#7fa2cc" : "#f4f8ff";
   }
   function set(k, v) {
@@ -3577,7 +3577,7 @@ window.AthHoliday = (function () {
   function themeApply(t) {
     var r = document.documentElement, cs = t === "holiday" ? "dark" : t;
     if (themeFixed(t)) r.setAttribute("data-theme", t); else r.removeAttribute("data-theme");
-    try { r.style.colorScheme = themeFixed(t) ? cs : ""; var mc = document.querySelector('meta[name="color-scheme"]'); if (!mc) { mc = document.createElement("meta"); mc.name = "color-scheme"; document.head.appendChild(mc); } mc.content = themeFixed(t) ? cs : "light dark"; } catch (e) { /* yok say */ }
+    try { r.style.colorScheme = t === "light" ? "only light" : themeFixed(t) ? cs : ""; var mc = document.querySelector('meta[name="color-scheme"]'); if (!mc) { mc = document.createElement("meta"); mc.name = "color-scheme"; document.head.appendChild(mc); } mc.content = t === "light" ? "only light" : themeFixed(t) ? cs : "light dark"; } catch (e) { /* yok say */ }
     var ico = $("themeIco"); if (ico) ico.innerHTML = THEME_ICO[t];
     var b = $("themeBtn"); if (b) b.setAttribute("aria-label", "Tema: " + THEME_NAME[t]);
     document.querySelectorAll("[data-theme-opt]").forEach(function (o) { o.setAttribute("aria-checked", o.getAttribute("data-theme-opt") === t ? "true" : "false"); o.setAttribute("tabindex", o.getAttribute("data-theme-opt") === t ? "0" : "-1"); });

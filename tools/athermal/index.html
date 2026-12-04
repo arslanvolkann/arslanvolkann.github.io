@@ -2,10 +2,12 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="color-scheme" content="light dark">
+<meta name="darkreader-lock">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Athermal Bağ Hesabı — Demo</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<script>try{var __t=localStorage.getItem("athermal-bag-hesabi-v14-tema");if(__t===null){var __d=new Date(),__m=__d.getMonth(),__g=__d.getDate();__t=((__m===11&&__g>=15)||(__m===0&&__g<=6))?"holiday":"system"}if(__t==="light"||__t==="dark"||__t==="holiday"){document.documentElement.setAttribute("data-theme",__t);var __v=false;if(__t==="holiday"){var __s=JSON.parse(localStorage.getItem("athermal-bag-hesabi-v14-yilbasi")||"{}").variant,__d=new Date(),__h=__d.getHours()+__d.getMinutes()/60;__v=__s==="day"||(__s!=="night"&&((__h>=6&&__h<9.5?(__h-6)/5.25:(__h>=9.5&&__h<15?1:(__h>=15&&__h<16.5?1-(__h-15)/0.75:0)))>=0.5))}if(__v)document.documentElement.setAttribute("data-hol-var","day");document.documentElement.style.colorScheme=__t==="holiday"?(__v?"light":"dark"):__t}}catch(e){}try{var __l=null;try{__l=localStorage.getItem("athermal-bag-hesabi-v14-dil")}catch(e){}if(__l!=="tr"&&__l!=="de"&&__l!=="en"){var __a=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||""];__l="en";for(var __i=0;__i<__a.length;__i++){var __p=String(__a[__i]||"").slice(0,2).toLowerCase();if(__p==="tr"||__p==="de"||__p==="en"){__l=__p;break}}}document.documentElement.setAttribute("lang",__l)}catch(e){document.documentElement.setAttribute("lang","en")}</script>
+<script>try{var __t=localStorage.getItem("athermal-bag-hesabi-v14-tema");if(__t===null){var __d=new Date(),__m=__d.getMonth(),__g=__d.getDate();__t=((__m===11&&__g>=15)||(__m===0&&__g<=6))?"holiday":"system"}if(__t==="light"||__t==="dark"||__t==="holiday"){document.documentElement.setAttribute("data-theme",__t);var __v=false;if(__t==="holiday"){var __s=JSON.parse(localStorage.getItem("athermal-bag-hesabi-v14-yilbasi")||"{}").variant,__d=new Date(),__h=__d.getHours()+__d.getMinutes()/60;__v=__s==="day"||(__s!=="night"&&((__h>=6&&__h<9.5?(__h-6)/5.25:(__h>=9.5&&__h<15?1:(__h>=15&&__h<16.5?1-(__h-15)/0.75:0)))>=0.5))}if(__v)document.documentElement.setAttribute("data-hol-var","day");document.documentElement.style.colorScheme=__t==="light"?"only light":(__t==="holiday"?(__v?"light":"dark"):__t);var __mc=document.querySelector('meta[name="color-scheme"]');if(__mc)__mc.content=__t==="light"?"only light":(__t==="holiday"?(__v?"light":"dark"):__t)}}catch(e){}try{var __l=null;try{__l=localStorage.getItem("athermal-bag-hesabi-v14-dil")}catch(e){}if(__l!=="tr"&&__l!=="de"&&__l!=="en"){var __a=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||""];__l="en";for(var __i=0;__i<__a.length;__i++){var __p=String(__a[__i]||"").slice(0,2).toLowerCase();if(__p==="tr"||__p==="de"||__p==="en"){__l=__p;break}}}document.documentElement.setAttribute("lang",__l)}catch(e){document.documentElement.setAttribute("lang","en")}</script>
 <style>
 :root{
   color-scheme: light;
@@ -30,7 +32,7 @@
 /* açık tema açıkça seçildiyse (sistem koyu olsa da) tüm değişkenler yeniden yazılır: tarayıcıdaki iç içe medya/:not işleme farklarına bağlı kalmaz */
 :root[data-theme="light"]{
 
-  color-scheme: light;
+  color-scheme: only light;
   --bg:#f2f4f6; --surface:#ffffff; --surface2:#e9edf1; --ink:#15202b; --ink2:#46535f; --line:#cfd7de; --line2:#e1e6ea; --field-line:#7d8a96; --ph:#5d6a76;
   --accent:#1d5b88; --accent-ink:#ffffff; --focus:#0b63c4;
   --ok:#14683a; --ok-bg:#e1f2e7; --warn:#7f5200; --warn-bg:#fcefcf; --fail:#a1242a; --fail-bg:#fae3e2;
@@ -58,7 +60,7 @@
 }
 /* Yılbaşı "karlı gün" varyantı: aynı jeton adları, ayrı blok; seçim ayarlar panelinden (data-hol-var="day") */
 :root[data-theme="holiday"][data-hol-var="day"]{
-  color-scheme: light;
+  color-scheme: only light;
   --bg:#e4edf7; --surface:#f8fbff; --surface2:#e6eef8; --ink:#14202e; --ink2:#415163; --line:#b5c5d8; --line2:#d3deea; --field-line:#6a7e96; --ph:#51627a;
   --accent:#1a5a91; --accent-ink:#ffffff; --focus:#0b63c4;
   --ok:#14683a; --ok-bg:#e1f2e7; --warn:#7f5200; --warn-bg:#fcefcf; --fail:#a1242a; --fail-bg:#fae3e2;
@@ -3457,7 +3459,7 @@ window.AthHoliday = (function () {
       for (var k in P.vars) css += "--" + k + ":" + P.vars[k] + ";";
       midStyle().textContent = "@media screen{html:root[data-theme=\"holiday\"][data-hol-mid]{" + css + "}" + HALO + "}"; html.setAttribute("data-hol-mid", "1");
     } else { html.removeAttribute("data-hol-mid"); var me = document.getElementById("holMid"); if (me) me.textContent = ""; }
-    try { html.style.colorScheme = d ? "light" : "dark"; var mc = document.querySelector('meta[name="color-scheme"]'); if (mc) mc.content = d ? "light" : "dark"; } catch (e) { /* yok say */ }
+    try { html.style.colorScheme = d ? "only light" : "dark"; var mc = document.querySelector('meta[name="color-scheme"]'); if (mc) mc.content = d ? "only light" : "dark"; } catch (e) { /* yok say */ }
     H.flake = d ? "#7fa2cc" : "#f4f8ff";
   }
   function set(k, v) {
@@ -12476,7 +12478,7 @@ window.AthHoliday = (function () {
     var r = document.documentElement;
     var cs = t === "holiday" ? "dark" : t;
     if (themeFixed(t)) r.setAttribute("data-theme", t); else r.removeAttribute("data-theme");
-    try { r.style.colorScheme = themeFixed(t) ? cs : ""; var mc = document.querySelector('meta[name="color-scheme"]'); if (!mc) { mc = document.createElement("meta"); mc.name = "color-scheme"; document.head.appendChild(mc); } mc.content = themeFixed(t) ? cs : "light dark"; } catch (e) { /* yok say */ }
+    try { r.style.colorScheme = t === "light" ? "only light" : themeFixed(t) ? cs : ""; var mc = document.querySelector('meta[name="color-scheme"]'); if (!mc) { mc = document.createElement("meta"); mc.name = "color-scheme"; document.head.appendChild(mc); } mc.content = t === "light" ? "only light" : themeFixed(t) ? cs : "light dark"; } catch (e) { /* yok say */ }
     var ico = $("themeIco"); if (ico) ico.innerHTML = THEME_ICO[t];
     var b = $("themeBtn"); if (b) b.setAttribute("aria-label", "Tema: " + THEME_NAME[t]);
     document.querySelectorAll("[data-theme-opt]").forEach(function (o) { o.setAttribute("aria-checked", o.getAttribute("data-theme-opt") === t ? "true" : "false"); o.setAttribute("tabindex", o.getAttribute("data-theme-opt") === t ? "0" : "-1"); });
