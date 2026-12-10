@@ -140,6 +140,14 @@
 
         <p>Bu payların kapsamadığı durumlar da vardır: sıcaklığın her yerde aynı olmadığı geçici durumlar (vida ve parçalar farklı sıcaklıkta), bağlantı sertliğinin belirsizliği (bütün ΔF_V değerlerini aynı oranda büyütür ya da küçültür, pul kalınlığını değiştirmez) ve oturma ile gevşeme. Araç bunları ısıl hesaba katmaz.</p>
 
+        <h3>Hangi belirsizlik baskın?</h3>
+
+        <p>Araç, en kötü durumu oluşturan her belirsizliği tek başına sınırına götürüp diğerlerini nominalde tutarak katkısını ayrı ayrı gösterir (birinci mertebe hata yayılımı; Chapra ve Canale 2009, s.96). Örnek bağlantıda −40 °C'de en büyük katkılar c bandı (±47 N), vidanın α'sı (±47 N) ve sıkılan parçanın α'sı (±38 N); pul kalınlığı, pulun α'sı (Invar, ±0.4×10⁻⁶/K), dişli parçanın α'sı ve t₁ toleransı birlikte yaklaşık 30 N. Katkıların toplamı köşe taramasıyla aynı genişliği verir; ikisi arasındaki küçük kayma, belirsizliklerin birlikte değişmesinden gelir.</p>
+
+        <p>Atermal pul kalınlığının girdilere duyarlılığını koşul sayısı ölçer: KS = x·(∂t_w/∂x)/t_w (Chapra ve Canale 2009, s.97–98). Örnekte vidanın α'sı için KS ≈ −3.2, sıkılan parçanın α'sı için KS ≈ 2.6; yani vidanın α'sındaki %1'lik hata pul kalınlığında yaklaşık %3'lük hata yapar. Pulun kendi α'sı için KS ≈ 0.1'dir: Invar'ın α'sı vidanınkinden çok küçük olduğu için pul α'sındaki belirsizlik kalınlığı az etkiler. Bu yüzden ölçülmesi ya da sertifikadan alınması en değerli değer vidanın α'sıdır.</p>
+
+        <p>Karşılaştırma için vidayla aynı malzemeden standart pul (ISO 7092, 0.5 mm) alınırsa, en kötü durumdaki en büyük ön gerilme değişimi yaklaşık 560 N'dir; dayanıklı Invar pulla (t_w ≈ 3.46 mm) yaklaşık 170 N'ye iner. Monte Carlo'nun %95 değeri 430 N'den 49 N'ye iner, en küçük ön gerilme de yaklaşık 630 N'den 1015 N'ye çıkar. Araç bu üç pulu (standart, nominal atermal, dayanıklı) aynı tabloda ve sıcaklığa göre bir grafikte gösterir.</p>
+
         <h3>Kalan payı küçültmek</h3>
 
         <ul>
@@ -152,8 +160,8 @@
         </ul>
         <h3>Hesap aracında</h3>
 
-        <p>Cıvata Bağlantısı Hesabı'nda Sıcaklık ve embedding bloğunda tutunma noktası c için üç seçenek var: üç dişin ortası (1.5 · P, varsayılan), Shigley grip kabulü (d/2 ya da t₂/2) ve elle giriş. Dağılımın kapsadığı diş sayısı n_P seçilir (varsayılan 3); bandın alt ve üst sınırı istenirse ayrıca girilir (varsayılan 0 ve n_P · P). Atermalizasyon bölümünde pul ve sıkılan parça kalınlıklarının (somunlu bağlantıda somun tarafı parçanın da) yanındaki ± kutularına tolerans girilir (boşsa ISO 2768-1 m; yalnız atermal hesapta kullanılır); araya ek katmanlar da eklenebilir. CTE belirsizliği Sıcaklık bloğunda girilir (boşsa malzeme verisi: Invar ±0.4×10⁻⁶/K, diğerleri ±%5) ve hem Monte Carlo'da hem ana kontrollerdeki en kötü durumda kullanılır; araç dayanıklı pul kalınlığını Monte Carlo ile bulur, pul malzemesi seçilince bu kalınlığı yazar. Sonuçta hangi parçada sıcaklıkla değişen CTE, hangisinde sabit α kullanıldığı ve Invar uyarısı gösterilir. Kesit şemasında c ve belirsizlik bandı gösterilir.</p>
-        <div class="btnrow"><a class="btn pri" href="../tools/bolted-joint/index.html">Aracı aç</a><a class="btn" href="civata-atermal.html">Vidalı bağlantıyı pul ile atermal yapmak</a></div>
+        <p>Cıvata Bağlantısı Hesabı'nda Sıcaklık ve embedding bloğunda tutunma noktası c için üç seçenek var: üç dişin ortası (1.5 · P, varsayılan), Shigley grip kabulü (d/2 ya da t₂/2) ve elle giriş. Dağılımın kapsadığı diş sayısı n_P seçilir (varsayılan 3); bandın alt ve üst sınırı istenirse ayrıca girilir (varsayılan 0 ve n_P · P). Atermalizasyon bölümünde pul ve sıkılan parça kalınlıklarının (somunlu bağlantıda somun tarafı parçanın da) yanındaki ± kutularına tolerans girilir (boşsa ISO 2768-1 m; yalnız atermal hesapta kullanılır); araya ek katmanlar da eklenebilir. CTE belirsizliği Sıcaklık bloğunda girilir (boşsa malzeme verisi: Invar ±0.4×10⁻⁶/K, diğerleri ±%5) ve hem Monte Carlo'da hem ana kontrollerdeki en kötü durumda kullanılır; araç dayanıklı pul kalınlığını Monte Carlo ile bulur, pul malzemesi seçilince bu kalınlığı yazar. Sonuçta hangi parçada sıcaklıkla değişen CTE, hangisinde sabit α kullanıldığı ve Invar uyarısı gösterilir. Kesit şemasında c ve belirsizlik bandı gösterilir.</p><div class="btnrow"><a class="btn pri" href="../tools/bolted-joint/index.html">Aracı aç</a><a class="btn" href="civata-atermal.html">Vidalı bağlantıyı pul ile atermal yapmak</a></div>
+
         <figure class="post-fig"><img src="../assets/civata-c-arac.png" alt="Aracın ilgili bölümü: c seçeneği, asimetrik bant sınırları, Invar pul ve dayanıklı kalınlık; şemada c ölçüsü ve sarı belirsizlik bandı." width="832" height="2200" loading="lazy"><figcaption>Aracın ilgili bölümü: c seçeneği, asimetrik bant sınırları, Invar pul ve dayanıklı kalınlık; şemada c ölçüsü ve sarı belirsizlik bandı.</figcaption></figure>
 
         <h3>Kaynaklar</h3>
@@ -168,6 +176,8 @@
           <li>P. R. Yoder, D. Vukobratovich, Opto-Mechanical Systems Design (Invar CTE'sinin değişkenliği).</li>
 
           <li>E. D. Marquardt, J. P. Le, R. Radebaugh, Cryogenic Material Properties Database, NIST, 2000 (α(T) verisi ve ±%5 belirsizlik); CINDAS Report 51 (Desai ve Ho, 1978; paslanmaz çelik α(T)).</li>
+
+          <li>S. C. Chapra, R. P. Canale, Numerical Methods for Engineers, 6. baskı, McGraw-Hill, 2009 (§4.2.2 s.96, hata yayılımı; §4.2.3 s.97–98, koşul sayısı).</li>
 
         </ul>
       </article>
