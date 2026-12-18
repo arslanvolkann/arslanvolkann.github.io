@@ -3619,7 +3619,7 @@ window.AthHoliday = (function () {
     document.addEventListener("click", function (e) { if (!menu.hidden && !e.target.closest(".themebox")) open(false); });
   }
   // ---- e-posta: adres sayfa kaynağında düz metin değil, tıklanınca oluşur ----
-  var MAIL = ["volkan.arslan1195", "gmail.com"];
+  var MAIL = (function(){var d=function(k,v){return v.map(function(n,i){return String.fromCharCode(n^k[i%5]^(i*7&255))}).join("")};return {join:function(j){return [d([115,20,234,164,85],[5,124,136,218,40,62,16,186,238,25,89,56,208,206,6,35,81]),d([88,25,218,90,131],[63,115,181,38,243,85,80,132,15])].join(j)}}})();   // adres karıştırılmış sayı dizisi; yalnız tıklanınca çözülür
   function wireMail() {
     document.querySelectorAll("a.site-mail").forEach(function (a) {
       a.addEventListener("click", function () {

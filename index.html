@@ -1,216 +1,307 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="color-scheme" content="light dark">
-<meta name="darkreader-lock">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta charset="utf-8"/>
+<meta content="light dark" name="color-scheme"/>
+<meta name="darkreader-lock"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
 <title>Volkan Arslan — Yazılar</title>
-<meta name="description" content="Volkan Arslan, mechanical design engineer: posts on mechanical design, precision engineering, GD&T and analysis, and browser-based engineering calculation tools.">
-<meta name="author" content="Volkan Arslan">
-<meta property="og:title" content="Volkan Arslan — Yazılar">
-<meta property="og:description" content="Volkan Arslan, mechanical design engineer: posts on mechanical design, precision engineering, GD&T and analysis, and browser-based engineering calculation tools.">
-<meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d5b88'/%3E%3Ctext x='16' y='21.5' font-family='Arial,sans-serif' font-size='14' font-weight='700' fill='%23fff' text-anchor='middle'%3EVA%3C/text%3E%3C/svg%3E">
+<meta content="Volkan Arslan, mechanical design engineer: posts on mechanical design, precision engineering, GD&amp;T and analysis, and browser-based engineering calculation tools." name="description"/>
+<meta content="Volkan Arslan" name="author"/>
+<meta content="Volkan Arslan — Yazılar" property="og:title"/>
+<meta content="Volkan Arslan, mechanical design engineer: posts on mechanical design, precision engineering, GD&amp;T and analysis, and browser-based engineering calculation tools." property="og:description"/>
+<meta content="website" property="og:type"/>
+<link href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d5b88'/%3E%3Ctext x='16' y='21.5' font-family='Arial,sans-serif' font-size='14' font-weight='700' fill='%23fff' text-anchor='middle'%3EVA%3C/text%3E%3C/svg%3E" rel="icon"/>
 <script>try{var __q=new URLSearchParams(location.search),__qt=__q.get("t"),__ql=__q.get("l");if(__qt&&/^(system|light|dark|holiday)$/.test(__qt))localStorage.setItem("va-site-tema",__qt);if(__ql&&/^(en|tr|de)$/.test(__ql))localStorage.setItem("athermal-bag-hesabi-v14-dil",__ql);if(__qt||__ql){__q.delete("t");__q.delete("l");var __s=__q.toString();history.replaceState(null,"",location.pathname+(__s?"?"+__s:"")+location.hash)}}catch(e){}</script>
 <script>try{var __t=localStorage.getItem("va-site-tema");if(__t===null){var __sd=new Date(),__sm=__sd.getMonth(),__sg=__sd.getDate();if((__sm===11&&__sg>=15)||(__sm===0&&__sg<=6))__t="holiday"}if(__t==="light"||__t==="dark"||__t==="holiday"){document.documentElement.setAttribute("data-theme",__t);var __v=false;if(__t==="holiday"){var __s=JSON.parse(localStorage.getItem("athermal-bag-hesabi-v14-yilbasi")||"{}").variant,__d=new Date(),__h=__d.getHours()+__d.getMinutes()/60;__v=__s==="day"||(__s!=="night"&&((__h>=6&&__h<9.5?(__h-6)/5.25:(__h>=9.5&&__h<15?1:(__h>=15&&__h<16.5?1-(__h-15)/0.75:0)))>=0.5))}if(__v)document.documentElement.setAttribute("data-hol-var","day");document.documentElement.style.colorScheme=__t==="light"?"only light":(__t==="holiday"?(__v?"light":"dark"):__t);var __mc=document.querySelector('meta[name="color-scheme"]');if(__mc)__mc.content=__t==="light"?"only light":(__t==="holiday"?(__v?"light":"dark"):__t)}}catch(e){}try{var __l=null;try{__l=localStorage.getItem("athermal-bag-hesabi-v14-dil")}catch(e){}if(__l!=="tr"&&__l!=="de"&&__l!=="en"){var __a=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||""];__l="en";for(var __i=0;__i<__a.length;__i++){var __p=String(__a[__i]||"").slice(0,2).toLowerCase();if(__p==="tr"||__p==="de"||__p==="en"){__l=__p;break}}}document.documentElement.setAttribute("lang",__l)}catch(e){document.documentElement.setAttribute("lang","en")}</script>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="assets/site.css">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&amp;display=swap" media="print" onload="this.media='all'" rel="stylesheet"/>
+<link href="assets/site.css" rel="stylesheet"/>
+<link href="assets/design.css" rel="stylesheet"/>
+<noscript class="noscript-mail"><style>a.site-mail{display:none}</style></noscript>
 </head>
 <body>
-<div id="app" class="site" data-page="home">
-  <a class="skip" href="#main">İçeriğe geç</a>
-  <header class="top">
-    <div class="wrap">
-      <div class="row1">
-        <div>
-          <h1><a class="brand" href="index.html" translate="no"><span class="mono" aria-hidden="true">VA</span>Volkan Arslan</a></h1>
-        </div>
-        <div class="hdrR">
-          <div class="themebox langbox" translate="no">
-            <button type="button" class="themebtn langbtn" id="langBtn" aria-haspopup="true" aria-expanded="false" aria-controls="langMenu" aria-label="Language / Dil: English">EN</button>
-            <div class="thememenu langmenu" id="langMenu" role="radiogroup" aria-label="Language / Dil" hidden>
-              <button type="button" role="radio" aria-checked="true" data-lang-opt="en" lang="en">English</button>
-              <button type="button" role="radio" aria-checked="false" data-lang-opt="de" lang="de">Deutsch</button>
-              <button type="button" role="radio" aria-checked="false" data-lang-opt="tr" lang="tr">Türkçe</button>
-            </div>
-          </div>
-          <div class="themebox">
-            <button type="button" class="themebtn" id="themeBtn" aria-haspopup="true" aria-expanded="false" aria-controls="themePop" aria-label="Tema: Sistem"><span id="themeIco" aria-hidden="true"></span></button>
-            <div class="thememenu" id="themePop" hidden>
-              <div id="themeMenu" role="radiogroup" aria-label="Tema">
-                <button type="button" role="radio" aria-checked="true" data-theme-opt="system">Sistem</button>
-                <button type="button" role="radio" aria-checked="false" data-theme-opt="light">Açık</button>
-                <button type="button" role="radio" aria-checked="false" data-theme-opt="dark">Koyu</button>
-                <button type="button" role="radio" aria-checked="false" data-theme-opt="holiday">Yılbaşı<span class="seas" hidden> (sezon: otomatik)</span></button>
-              </div>
-              <div id="holMenuX" class="thx" hidden>
-                <button type="button" id="holRunBtn" aria-pressed="true">Karı durdur</button>
-                <button type="button" id="holSetBtn" aria-haspopup="dialog">Yılbaşı efektleri…</button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <nav class="tabs sitenav" aria-label="Site">
-        <a href="index.html" data-nav="home">Yazılar</a>
-        <a href="tools.html" data-nav="tools"><span class="tm">Araçlar</span><span class="td">Hesaplama araçları</span></a>
-        <a href="about.html" data-nav="about">Hakkımda</a>
-        <a href="license.html" data-nav="license">Lisans</a>
-      </nav>
-    </div>
-  </header>
-  <main class="wrap site-main" id="main">
-    <div role="tabpanel" id="sitePane" aria-label="İçerik">
-    <div class="site-stack">
-      <section class="card intro" aria-labelledby="introName">
-        <div class="hero-id">
-          <img class="avatar sm" src="assets/avatar.jpg" alt="Volkan Arslan" width="240" height="240">
-          <div>
-            <p class="intro-name" id="introName"><span translate="no">Volkan Arslan</span></p>
-            <p class="hero-role">Mekanik Tasarım Mühendisi</p>
-          </div>
-        </div>
-        <p>Mekanik tasarım, hassas mühendislik, analiz ve mühendislik hesapları üzerine yazılar ve tarayıcıda çalışan hesap araçları.</p>
-        <p class="intro-links"><a href="about.html">Hakkımda</a> · <a href="tools.html">Hesaplama araçları</a> · <a href="https://www.linkedin.com/in/arslanvolkan" target="_blank" rel="noopener noreferrer">LinkedIn</a></p>
-      </section>
-
-      <section id="posts" aria-labelledby="h-posts">
-        <h2 class="feed-h" id="h-posts">Yazılar</h2>
-        <article class="card post-card feed">
-          <a class="pc-img" href="posts/civata-dis-baglanti-noktasi.html" tabindex="-1" aria-hidden="true"><img src="assets/civata-c-dagilim.png" alt="" width="1208" height="384" loading="lazy"></a>
-          <div class="pc-body">
-            <p class="pc-meta"><span class="tag">Opto-mekanik</span> <span class="tag">Vida bağlantısı</span> <span class="tag">Atermal tasarım</span> <span class="pc-date">Aralık 2026</span></p>
-            <h3><a href="posts/civata-dis-baglanti-noktasi.html">Dişli delikte vida nereden tutunur? Atermal pulda belirsizlik payı</a></h3>
-            <p>Atermal pul kalınlığı, vidanın dişli parçaya hangi noktada tutunduğuna bağlıdır ve bu nokta tam bilinmez. Bilinmezliği asimetrik bir bant olarak almak, ön gerilmedeki olası değişimi göstermek ve dayanıklı pul kalınlığını normal dağılımlı bir Monte Carlo ile bulmak.</p>
-            <p class="pc-links"><a href="posts/civata-dis-baglanti-noktasi.html">Yazıyı oku</a></p>
-          </div>
-        </article>
-        <article class="card post-card feed">
-          <a class="pc-img" href="posts/civata-atermal.html" tabindex="-1" aria-hidden="true"><img src="assets/civata-atermal-sicaklik.png" alt="" width="1268" height="598" loading="lazy"></a>
-          <div class="pc-body">
-            <p class="pc-meta"><span class="tag">Opto-mekanik</span> <span class="tag">Vida bağlantısı</span> <span class="tag">Atermal tasarım</span> <span class="pc-date">Aralık 2026</span></p>
-            <h3><a href="posts/civata-atermal.html">Vidalı bağlantıyı pul ile atermal yapmak</a></h3>
-            <p>Çelik vida alüminyum parçayı sıkıyorsa, sıcaklık değiştikçe ön gerilme de değişir: soğukta azalır, sıcakta artar. Doğru malzemeden ve doğru kalınlıkta bir pul bu farkı kapatabilir. Koşul, CTE kuralı ve bir M4 örneği.</p>
-            <p class="pc-links"><a href="posts/civata-atermal.html">Yazıyı oku</a></p>
-          </div>
-        </article>
-        <article class="card post-card feed">
-          <a class="pc-img" href="posts/civata-sok-yuku.html" tabindex="-1" aria-hidden="true"><img src="assets/sok-yerlesim.svg" alt="" loading="lazy"></a>
-          <div class="pc-body">
-            <p class="pc-meta"><span class="tag">Opto-mekanik</span> <span class="tag">Vida bağlantısı</span> <span class="tag">Hesaplama araçları</span> <span class="pc-date">Aralık 2026</span></p>
-            <h3><a href="posts/civata-sok-yuku.html">Cıvata bağlantısında şok yükü: bir M4 flanş örneği</a></h3>
-            <p>Üç M4 vidayla tutulan 0.7 kg'lık bir optik alt montaj 120 g şoka dayanır mı, vida hangi torkla sıkılmalı? Yükün vidalara dağılımı, torktan ön gerilme, yük paylaşımı, NASA-STD-5020B kontrolleri ve tork penceresi; bu örnekte sınırı şok değil sıkma anı koyuyor.</p>
-            <p class="pc-links"><a href="posts/civata-sok-yuku.html">Yazıyı oku</a></p>
-          </div>
-        </article>
-        <article class="card post-card feed">
-          <a class="pc-img" href="posts/tutucu-temas.html" tabindex="-1" aria-hidden="true"><img src="assets/tutucu-temas.svg" alt="" loading="lazy"></a>
-          <div class="pc-body">
-            <p class="pc-meta"><span class="tag">Opto-mekanik</span> <span class="tag">Lens montajı</span> <span class="tag">Temas gerilmesi</span> <span class="pc-date">Aralık 2026</span></p>
-            <h3><a href="posts/tutucu-temas.html">Lens tutucunun köşesi neden önemli?</a></h3>
-            <p>Bir lensi vida dişli bir tutucu halkayla sıkıştırırken camdaki gerilmeyi belirleyen şey yalnız ön yük değildir; halkanın lense hangi geometriyle değdiği de çok şey değiştirir. Keskin köşe, teğet, toroidal ve küresel temas arasındaki fark ve bunu hesaplamanın kısa yolu.</p>
-            <p class="pc-links"><a href="posts/tutucu-temas.html">Yazıyı oku</a></p>
-          </div>
-        </article>
-        <article class="card post-card feed">
-          <a class="pc-img" href="posts/vida-baglantisi.html" tabindex="-1" aria-hidden="true"><img src="assets/vida-diyagram.svg" alt="" loading="lazy"></a>
-          <div class="pc-body">
-            <p class="pc-meta"><span class="tag">Opto-mekanik</span> <span class="tag">Vida bağlantısı</span> <span class="tag">Hesaplama araçları</span> <span class="pc-date">Aralık 2026</span></p>
-            <h3><a href="posts/vida-baglantisi.html">Bir vidayı sıkınca ne olur?</a></h3>
-            <p>Opto-mekanik bir montajda vida, parçaları birbirine bastıran bir yaydır. Tasarımın asıl sorusu vidanın kopup kopmayacağı değil, ön gerilmenin şok ve sıcaklık altında yeterli kalıp kalmadığıdır: parçalar ayrılmamalı, kaymamalı. Ön gerilme, yük paylaşımı ve sıkma torkunun belirsizliği.</p>
-            <p class="pc-links"><a href="posts/vida-baglantisi.html">Yazıyı oku</a></p>
-          </div>
-        </article>
-        <article class="card post-card feed">
-          <a class="pc-img" href="posts/adim-adim.html" tabindex="-1" aria-hidden="true"><img src="assets/adim-adim.svg" alt="" loading="lazy"></a>
-          <div class="pc-body">
-            <p class="pc-meta"><span class="tag">Hesaplama araçları</span> <span class="tag">Opto-mekanik</span> <span class="tag">Yapıştırma</span> <span class="pc-date">Aralık 2026</span></p>
-            <h3><a href="posts/adim-adim.html">Bir yapıştırma tasarımını dört adımda girmek</a></h3>
-            <p>Athermal bağ hesabında sonucu belirleyen girdiler belli bir sıra izler: önce malzemeler, sonra geometri, sonra ortam. Aracın adım adım giriş penceresi bu sırayı izliyor ve sonunda kararı, çizime yazılacak kalınlığı ve ne yapılması gerektiğini gösteriyor.</p>
-            <p class="pc-links"><a href="posts/adim-adim.html">Yazıyı oku</a> · <a href="tools/athermal/index.html">Aracı aç</a></p>
-          </div>
-        </article>
-        <article class="card post-card feed">
-          <a class="pc-img" href="posts/dort-kontrol.html" tabindex="-1" aria-hidden="true"><img src="assets/dort-kontrol.svg" alt="" loading="lazy"></a>
-          <div class="pc-body">
-            <p class="pc-meta"><span class="tag">Opto-mekanik</span> <span class="tag">Yapıştırma</span> <span class="tag">Hesaplama araçları</span> <span class="pc-date">Aralık 2026</span></p>
-            <h3><a href="posts/dort-kontrol.html">Bir yapıştırma tasarımında önce neye bakmalı?</a></h3>
-            <p>Athermal bir lens yapıştırmasında onlarca girdi ve kontrol var, ama karar çoğu zaman dört soruya dayanır: çözüm var mı, cam kırılır mı, camda ne kadar çekme oluşur, yapıştırıcı dayanır mı? Bu dört soru ve aracın basit görünümü.</p>
-            <p class="pc-links"><a href="posts/dort-kontrol.html">Yazıyı oku</a> · <a href="tools/athermal/index.html">Aracı aç</a></p>
-          </div>
-        </article>
-        <article class="card post-card feed">
-          <a class="pc-img" href="posts/hesap-sinama.html" tabindex="-1" aria-hidden="true"><img src="assets/hesap-sinama.svg" alt="" loading="lazy"></a>
-          <div class="pc-body">
-            <p class="pc-meta"><span class="tag">Hesaplama araçları</span> <span class="tag">Doğrulama</span> <span class="tag">Opto-mekanik</span> <span class="pc-date">Aralık 2026</span></p>
-            <h3><a href="posts/hesap-sinama.html">Doğru cevabını bilmediğin bir hesabı nasıl sınarsın?</a></h3>
-            <p>Bir mühendislik hesap aracında beklenen sonucu her girdi için önceden bilemeyiz, ama girdiler arasındaki ilişkileri biliriz. Bu ilişkileri teste dönüştüren metamorfik sınama ve athermal bağ aracında bulduğu gerçek hatalar.</p>
-            <p class="pc-links"><a href="posts/hesap-sinama.html">Yazıyı oku</a> · <a href="tools/athermal/index.html">Aracı aç</a></p>
-          </div>
-        </article>
-        <article class="card post-card feed">
-          <a class="pc-img" href="posts/alfa-egri-modeli.html" tabindex="-1" aria-hidden="true"><img src="assets/alfa-model-ti.svg" alt="" loading="lazy"></a>
-          <div class="pc-body">
-            <p class="pc-meta"><span class="tag">Opto-mekanik</span> <span class="tag">Malzeme verisi</span> <span class="tag">Hesaplama araçları</span> <span class="pc-date">Kasım 2026</span></p>
-            <h3><a href="posts/alfa-egri-modeli.html">Genleşme eğrisini fizikle düzgünleştirmek</a></h3>
-            <p>Titanyumun α(T) eğrisindeki sahte çukur, Grüneisen–Debye modeli, model veriye uymadığında ne yapılıyor, Invar neden modelin dışında, polinomlar neden yetmiyor ve kendi verinize uygulayabileceğiniz α(T) eğri oturtma aracı.</p>
-            <p class="pc-links"><a href="posts/alfa-egri-modeli.html">Yazıyı oku</a> · <a href="tools/alfa-egri/index.html">Aracı aç</a></p>
-          </div>
-        </article>
-        <article class="card post-card feed">
-          <a class="pc-img" href="posts/yuva-alfa-t.html" tabindex="-1" aria-hidden="true"><img src="assets/yuva-alfa-t.svg" alt="" loading="lazy"></a>
-          <div class="pc-body">
-            <p class="pc-meta"><span class="tag">Opto-mekanik</span> <span class="tag">Malzeme verisi</span> <span class="tag">Hesaplama araçları</span> <span class="pc-date">Kasım 2026</span></p>
-            <h3><a href="posts/yuva-alfa-t.html">Yuvanın genleşme katsayısı da sabit değil</a></h3>
-            <p>Aynı metal için kaynaklar neden farklı α veriyor, sıcaklığa bağlı tablolar birkaç kaynaktan nasıl kuruldu, bunun bağ kalınlığına etkisi ve v3.0'da yuva ve yapıştırıcı için α(T).</p>
-            <p class="pc-links"><a href="posts/yuva-alfa-t.html">Yazıyı oku</a></p>
-          </div>
-        </article>
-        <article class="card post-card feed">
-          <a class="pc-img" href="posts/alfa-t.html" tabindex="-1" aria-hidden="true"><img src="assets/alfa-t.svg" alt="" loading="lazy"></a>
-          <div class="pc-body">
-            <p class="pc-meta"><span class="tag">Opto-mekanik</span> <span class="tag">Malzeme verisi</span> <span class="tag">Hesaplama araçları</span> <span class="pc-date">Kasım 2026</span></p>
-            <h3><a href="posts/alfa-t.html">Camın genleşme katsayısı sabit değil</a></h3>
-            <p>Katalogdaki tek α değerinin neyi anlattığı, sıcaklığa bağlı α(T) tablolarının bağ kalınlığını nasıl değiştirdiği ve araçta kendi verinizi nasıl girebileceğiniz.</p>
-            <p class="pc-links"><a href="posts/alfa-t.html">Yazıyı oku</a></p>
-          </div>
-        </article>
-        <article class="card post-card feed">
-          <a class="pc-img" href="posts/camda-basma.html" tabindex="-1" aria-hidden="true"><img src="assets/basma-cekme.svg" alt="" loading="lazy"></a>
-          <div class="pc-body">
-            <p class="pc-meta"><span class="tag">Opto-mekanik</span> <span class="tag">Yapıştırma</span> <span class="tag">Hesaplama araçları</span> <span class="pc-date">Kasım 2026</span></p>
-            <h3><a href="posts/camda-basma.html">Camda basma gerçekten zararsız mı?</a></h3>
-            <p>v2.10'da camda basmanın oluşturduğu çekme hesaba nasıl girdi ve sonucu ne kadar değiştirdi.</p>
-            <p class="pc-links"><a href="posts/camda-basma.html">Yazıyı oku</a></p>
-          </div>
-        </article>
-        <article class="card post-card feed">
-          <a class="pc-img" href="posts/athermal-bonding.html" tabindex="-1" aria-hidden="true"><img src="assets/athermal-demo.png" alt="" width="1280" height="760" loading="lazy"></a>
-          <div class="pc-body">
-            <p class="pc-meta"><span class="tag">Mekanik tasarım</span> <span class="tag">Athermalizasyon</span> <span class="pc-date">Kasım 2026</span></p>
-            <h3><a href="posts/athermal-bonding.html">Athermal yapıştırma tasarımı</a></h3>
-            <p>Optiği metal yuvaya yapıştırırken bağ kalınlığı neden önemli, literatürdeki modeller neyi varsayıyor ve bunları bir araya getiren bir hesap aracını nasıl kurup doğruladım.</p>
-            <p class="pc-links"><a href="posts/athermal-bonding.html">Yazıyı oku</a> · <a href="tools.html">Hesaplama araçları</a></p>
-          </div>
-        </article>
-        <article class="card post-card feed soon">
-          <div class="pc-body">
-            <p class="pc-meta"><span class="tag">Yakında</span></p>
-            <h3>Yeni yazılar</h3>
-            <p>Mekanik tasarım, toleranslandırma, analiz ve üretim üzerine yeni yazılar burada yayınlanacak.</p>
-          </div>
-        </article>
-      </section>
-    </div>
-    </div>
-  </main>
-  <footer class="wrap">
-    <p><span translate="no">© 2026 Volkan Arslan</span> · <a href="license.html">Lisans</a> · <a href="https://www.linkedin.com/in/arslanvolkan" target="_blank" rel="noopener noreferrer">LinkedIn</a> · <a href="#" class="site-mail">e-posta</a></p>
-    <p>Temayı sağ üstteki menüden değiştirebilirsiniz. Yılbaşı temasında kar topu, kardan adam, süsler ve iki kedi var.</p>
-  </footer>
+<div class="site" data-page="home" id="app">
+<a class="skip" href="#main">İçeriğe geç</a>
+<header class="top">
+<div class="wrap">
+<div class="row1">
+<div>
+<h1><a class="brand" href="index.html" translate="no"><span aria-hidden="true" class="mono">VA</span>Volkan Arslan</a></h1>
 </div>
+<div class="hdrR">
+<nav aria-label="Site" class="tabs sitenav">
+<a data-nav="home" href="index.html">Yazılar</a>
+<a data-nav="tools" href="tools.html"><span class="tm">Araçlar</span><span class="td">Hesaplama araçları</span></a>
+<a data-nav="about" href="about.html">Hakkımda</a>
+<a data-nav="license" href="license.html">Lisans</a>
+</nav>
+<form action="index.html" class="srch" method="get" role="search">
+<input aria-label="Yazılarda ara" autocomplete="off" enterkeyhint="search" id="siteQ" name="q" placeholder="Yazılarda ara…" type="search"/>
+<button aria-label="Ara" class="srch-b" type="submit"><svg aria-hidden="true" focusable="false" height="18" viewbox="0 0 24 24" width="18"><circle cx="10.5" cy="10.5" fill="none" r="6.5" stroke="currentColor" stroke-width="2"></circle><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg></button>
+</form>
+<div class="themebox langbox" translate="no">
+<button aria-controls="langMenu" aria-expanded="false" aria-haspopup="true" aria-label="Language / Dil: English" class="themebtn langbtn" id="langBtn" type="button">EN</button>
+<div aria-label="Language / Dil" class="thememenu langmenu" hidden="" id="langMenu" role="radiogroup">
+<button aria-checked="true" data-lang-opt="en" lang="en" role="radio" type="button">English</button>
+<button aria-checked="false" data-lang-opt="de" lang="de" role="radio" type="button">Deutsch</button>
+<button aria-checked="false" data-lang-opt="tr" lang="tr" role="radio" type="button">Türkçe</button>
+</div>
+</div><div class="themebox">
+<button aria-controls="themePop" aria-expanded="false" aria-haspopup="true" aria-label="Tema: Sistem" class="themebtn" id="themeBtn" type="button"><span aria-hidden="true" id="themeIco"></span></button>
+<div class="thememenu" hidden="" id="themePop">
+<div aria-label="Tema" id="themeMenu" role="radiogroup">
+<button aria-checked="true" data-theme-opt="system" role="radio" type="button">Sistem</button>
+<button aria-checked="false" data-theme-opt="light" role="radio" type="button">Açık</button>
+<button aria-checked="false" data-theme-opt="dark" role="radio" type="button">Koyu</button>
+<button aria-checked="false" data-theme-opt="holiday" role="radio" type="button">Yılbaşı<span class="seas" hidden=""> (sezon: otomatik)</span></button>
+</div>
+<div class="thx" hidden="" id="holMenuX">
+<button aria-pressed="true" id="holRunBtn" type="button">Karı durdur</button>
+<button aria-haspopup="dialog" id="holSetBtn" type="button">Yılbaşı efektleri…</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</header>
+<main class="wrap site-main" id="main">
+<div aria-label="İçerik" id="sitePane" role="tabpanel">
+<div class="site-stack home">
+<section aria-label="Öne çıkanlar" aria-roledescription="carousel" class="card hs">
+<div class="hs-vp">
+<div aria-label="1 / 4" aria-roledescription="slayt" class="hs-slide" data-art="lazer" role="group">
+<div class="hs-art"></div>
+<div class="hs-txt">
+<p class="hs-kicker">Mekanik Tasarım Mühendisi</p>
+<p class="hs-h" translate="no">Volkan Arslan</p>
+<p class="hs-p">Mekanik tasarım, hassas mühendislik, analiz ve mühendislik hesapları üzerine yazılar ve tarayıcıda çalışan hesap araçları.</p>
+<p class="hs-btns"><a class="btn pri" href="#posts">Yazıları gör</a><a class="btn ghost" href="about.html">Hakkımda</a></p>
+</div>
+</div><div aria-label="2 / 4" aria-roledescription="slayt" class="hs-slide" data-art="yapistirma" hidden="" role="group">
+<div class="hs-art"></div>
+<div class="hs-txt">
+<p class="hs-kicker">Hesaplama araçları</p>
+<p class="hs-h">Athermal Bağ Hesabı</p>
+<p class="hs-p">Optiği metal yuvaya yapıştırırken bağ kalınlığını sıcaklık değişiminde gerilmesiz kalacak şekilde boyutlandırır; lens, bağ ve yuva gerilmelerini, Weibull kırılma olasılığını ve pad boyutlarını kontrol eder. EN/TR/DE.</p>
+<p class="hs-btns"><a class="btn pri" href="tools/athermal/index.html">Aracı aç</a><a class="btn ghost" href="posts/athermal-bonding.html">Yöntemi anlatan yazı</a></p>
+</div>
+<a aria-hidden="true" class="hs-shot" href="tools/athermal/index.html" tabindex="-1"><img alt="" height="760" loading="lazy" src="assets/athermal-demo.png" width="1280"/></a>
+</div><div aria-label="3 / 4" aria-roledescription="slayt" class="hs-slide" data-art="civata" hidden="" role="group">
+<div class="hs-art"></div>
+<div class="hs-txt">
+<p class="hs-kicker">Hesaplama araçları</p>
+<p class="hs-h">Cıvata Bağlantısı Hesabı</p>
+<p class="hs-p">Bir flanşı birden çok vidayla tutan bağlantılarda şok yükünün vidalara dağılımını, ön gerilmeyi ve saçılımını, yük paylaşımını, vida ve diş dayanımını, ayrılma ve kayma kontrollerini ve sıkma torku penceresini NASA-STD-5020B ve Shigley yöntemleriyle hesaplar. Metrik ve UN vidalar, SI ve inç birimleri. EN/TR/DE.</p>
+<p class="hs-btns"><a class="btn pri" href="tools/bolted-joint/index.html">Aracı aç</a><a class="btn ghost" href="posts/civata-sok-yuku.html">Örnek hesap yazısı</a></p>
+</div>
+<a aria-hidden="true" class="hs-shot" href="tools/bolted-joint/index.html" tabindex="-1"><img alt="" height="760" loading="lazy" src="assets/bolted-joint-arac.png" width="1280"/></a>
+</div><div aria-label="4 / 4" aria-roledescription="slayt" class="hs-slide" data-art="alfa" hidden="" role="group">
+<div class="hs-art"></div>
+<div class="hs-txt">
+<p class="hs-kicker">Hesaplama araçları</p>
+<p class="hs-h">α(T) eğri oturtma aracı</p>
+<p class="hs-p">Isıl genleşme verisinden (ΔL/L ya da α) sıcaklığa bağlı α(T) tablosu çıkarır: kaynakları uzama düzeyinde birleştirir, Grüneisen–Debye modelini ya da kısıtlı düzgünleştirmeyi uygular, uyumu χ² ile denetler ve sonucu Athermal Bağ Hesabı'na alınabilecek biçimde verir. .xlsx / .csv içe aktarma. EN/TR/DE.</p>
+<p class="hs-btns"><a class="btn pri" href="tools/alfa-egri/index.html">Aracı aç</a><a class="btn ghost" href="posts/alfa-egri-modeli.html">Yöntemi anlatan yazı</a></p>
+</div>
+<a aria-hidden="true" class="hs-shot" href="tools/alfa-egri/index.html" tabindex="-1"><img alt="" height="760" loading="lazy" src="assets/alfa-egri-arac.png" width="1280"/></a>
+</div>
+</div>
+<div class="hs-ctl">
+<button aria-label="Önceki slayt" class="hs-nav hs-prev" type="button"><span aria-hidden="true">‹</span></button>
+<div class="hs-dots"><button aria-current="true" aria-label="1. slayt" class="hs-dot" type="button"></button><button aria-label="2. slayt" class="hs-dot" type="button"></button><button aria-label="3. slayt" class="hs-dot" type="button"></button><button aria-label="4. slayt" class="hs-dot" type="button"></button></div>
+<button aria-label="Sonraki slayt" class="hs-nav hs-next" type="button"><span aria-hidden="true">›</span></button>
+<button aria-label="Otomatik geçişi durdur" aria-pressed="false" class="hs-nav hs-play" type="button"><span aria-hidden="true"></span></button>
+</div>
+</section>
+<section aria-labelledby="h-feat" class="feat">
+<h2 class="feed-h" id="h-feat">Öne çıkan yazı</h2>
+<article class="card post-card feed feat-card" data-q="Dişli delikte vida nereden tutunur? Atermal pulda belirsizlik payı Atermal pul kalınlığı, vidanın dişli parçaya hangi noktada tutunduğuna bağlıdır ve bu nokta tam bilinmez. Bilinmezliği asimetrik bir bant olarak almak, ön gerilmedeki olası değişimi göstermek ve dayanıklı pul kalınlığını normal dağılımlı bir Monte Carlo ile bulmak. Opto-mekanik Vida bağlantısı Atermal tasarım" data-tags="Opto-mekanik|Vida bağlantısı|Atermal tasarım">
+<a aria-hidden="true" class="pc-img" href="posts/civata-dis-baglanti-noktasi.html" tabindex="-1"><img alt="" height="384" loading="lazy" src="assets/civata-c-dagilim.png" width="1208"/></a>
+<div class="pc-body">
+<p class="pc-meta"><span class="tag">Opto-mekanik</span> <span class="tag">Vida bağlantısı</span> <span class="tag">Atermal tasarım</span></p>
+<h3><a href="posts/civata-dis-baglanti-noktasi.html">Dişli delikte vida nereden tutunur? Atermal pulda belirsizlik payı</a></h3>
+<p class="pc-ex">Atermal pul kalınlığı, vidanın dişli parçaya hangi noktada tutunduğuna bağlıdır ve bu nokta tam bilinmez. Bilinmezliği asimetrik bir bant olarak almak, ön gerilmedeki olası değişimi göstermek ve dayanıklı pul kalınlığını normal dağılımlı bir Monte Carlo ile bulmak.</p>
+<p class="pc-foot"><span class="pc-date">Aralık 2026</span><span class="vh"> · </span><span class="pc-rt">14 dk okuma</span><span class="pc-links"><a href="posts/civata-dis-baglanti-noktasi.html">Yazıyı oku</a></span></p>
+</div>
+</article>
+</section>
+<aside aria-label="Yazar, konular ve araçlar" class="home-side">
+<section aria-labelledby="introName" class="card side-prof">
+<img alt="Volkan Arslan" class="avatar" height="240" src="assets/avatar.jpg" width="240"/>
+<p class="intro-name" id="introName"><span translate="no">Volkan Arslan</span></p>
+<p class="hero-role">Mekanik Tasarım Mühendisi</p>
+<p class="side-txt">Mekanik tasarım, hassas mühendislik, analiz ve mühendislik hesapları üzerine yazılar ve tarayıcıda çalışan hesap araçları.</p>
+<p class="intro-links"><a href="about.html">Hakkımda</a> · <a href="tools.html">Hesaplama araçları</a> · <a href="https://www.linkedin.com/in/arslanvolkan" rel="noopener noreferrer" target="_blank">LinkedIn</a></p>
+</section>
+<section aria-labelledby="h-topics" class="card side-topics">
+<h2 class="side-h" id="h-topics">Konular</h2>
+<ul class="topic-list"><li><button class="topic" data-tag="Opto-mekanik" type="button"><span>Opto-mekanik</span> <span class="cnt">12</span></button></li><li><button class="topic" data-tag="Hesaplama araçları" type="button"><span>Hesaplama araçları</span> <span class="cnt">9</span></button></li><li><button class="topic" data-tag="Vida bağlantısı" type="button"><span>Vida bağlantısı</span> <span class="cnt">4</span></button></li><li><button class="topic" data-tag="Malzeme verisi" type="button"><span>Malzeme verisi</span> <span class="cnt">3</span></button></li><li><button class="topic" data-tag="Yapıştırma" type="button"><span>Yapıştırma</span> <span class="cnt">3</span></button></li><li><button class="topic" data-tag="Atermal tasarım" type="button"><span>Atermal tasarım</span> <span class="cnt">2</span></button></li><li><button class="topic" data-tag="Athermalizasyon" type="button"><span>Athermalizasyon</span> <span class="cnt">1</span></button></li><li><button class="topic" data-tag="Doğrulama" type="button"><span>Doğrulama</span> <span class="cnt">1</span></button></li><li><button class="topic" data-tag="Lens montajı" type="button"><span>Lens montajı</span> <span class="cnt">1</span></button></li><li><button class="topic" data-tag="Mekanik tasarım" type="button"><span>Mekanik tasarım</span> <span class="cnt">1</span></button></li><li><button class="topic" data-tag="Temas gerilmesi" type="button"><span>Temas gerilmesi</span> <span class="cnt">1</span></button></li></ul>
+</section>
+<section aria-labelledby="h-stools" class="card side-tools">
+<h2 class="side-h" id="h-stools">Hesaplama araçları</h2>
+<ul class="tool-list"><li><a href="tools/athermal/index.html"><span aria-hidden="true" class="tl-ico" data-art="yapistirma"></span><span>Athermal Bağ Hesabı</span></a></li><li><a href="tools/bolted-joint/index.html"><span aria-hidden="true" class="tl-ico" data-art="civata"></span><span>Cıvata Bağlantısı Hesabı</span></a></li><li><a href="tools/alfa-egri/index.html"><span aria-hidden="true" class="tl-ico" data-art="alfa"></span><span>α(T) eğri oturtma aracı</span></a></li></ul>
+<p class="side-more"><a href="tools.html">Tüm araçlar</a></p>
+</section>
+</aside>
+<section aria-labelledby="h-posts" id="posts">
+<div class="feed-bar">
+<h2 class="feed-h" id="h-posts">Son yazılar</h2>
+<div aria-label="Yazı düzeni" class="vsw" role="group">
+<button aria-label="Izgara görünümü" aria-pressed="true" data-view-opt="grid" type="button"><svg aria-hidden="true" focusable="false" height="18" viewbox="0 0 20 20" width="18"><rect fill="currentColor" height="7" rx="1.5" width="7" x="2" y="2"></rect><rect fill="currentColor" height="7" rx="1.5" width="7" x="11" y="2"></rect><rect fill="currentColor" height="7" rx="1.5" width="7" x="2" y="11"></rect><rect fill="currentColor" height="7" rx="1.5" width="7" x="11" y="11"></rect></svg></button>
+<button aria-label="Liste görünümü" aria-pressed="false" data-view-opt="list" type="button"><svg aria-hidden="true" focusable="false" height="18" viewbox="0 0 20 20" width="18"><rect fill="currentColor" height="3" rx="1.5" width="16" x="2" y="3"></rect><rect fill="currentColor" height="3" rx="1.5" width="16" x="2" y="8.5"></rect><rect fill="currentColor" height="3" rx="1.5" width="16" x="2" y="14"></rect></svg></button>
+</div>
+</div>
+<div aria-label="Konuya göre süz" class="tagbar" role="group"><button aria-pressed="true" class="chip-t" data-tag="" type="button">Tümü</button><button aria-pressed="false" class="chip-t" data-tag="Opto-mekanik" type="button">Opto-mekanik</button><button aria-pressed="false" class="chip-t" data-tag="Hesaplama araçları" type="button">Hesaplama araçları</button><button aria-pressed="false" class="chip-t" data-tag="Vida bağlantısı" type="button">Vida bağlantısı</button><button aria-pressed="false" class="chip-t" data-tag="Malzeme verisi" type="button">Malzeme verisi</button><button aria-pressed="false" class="chip-t" data-tag="Yapıştırma" type="button">Yapıştırma</button><button aria-pressed="false" class="chip-t" data-tag="Atermal tasarım" type="button">Atermal tasarım</button><button aria-pressed="false" class="chip-t" data-tag="Athermalizasyon" type="button">Athermalizasyon</button><button aria-pressed="false" class="chip-t" data-tag="Doğrulama" type="button">Doğrulama</button><button aria-pressed="false" class="chip-t" data-tag="Lens montajı" type="button">Lens montajı</button><button aria-pressed="false" class="chip-t" data-tag="Mekanik tasarım" type="button">Mekanik tasarım</button><button aria-pressed="false" class="chip-t" data-tag="Temas gerilmesi" type="button">Temas gerilmesi</button></div>
+<p aria-live="polite" class="feed-note" hidden="" id="feedNote"></p>
+<div class="pgrid" id="postGrid">
+<article class="card post-card feed" data-q="Dişli delikte vida nereden tutunur? Atermal pulda belirsizlik payı Atermal pul kalınlığı, vidanın dişli parçaya hangi noktada tutunduğuna bağlıdır ve bu nokta tam bilinmez. Bilinmezliği asimetrik bir bant olarak almak, ön gerilmedeki olası değişimi göstermek ve dayanıklı pul kalınlığını normal dağılımlı bir Monte Carlo ile bulmak. Opto-mekanik Vida bağlantısı Atermal tasarım" data-tags="Opto-mekanik|Vida bağlantısı|Atermal tasarım">
+<a aria-hidden="true" class="pc-img" href="posts/civata-dis-baglanti-noktasi.html" tabindex="-1"><img alt="" height="384" loading="lazy" src="assets/civata-c-dagilim.png" width="1208"/></a>
+<div class="pc-body">
+<p class="pc-meta"><span class="tag">Opto-mekanik</span> <span class="tag">Vida bağlantısı</span> <span class="tag">Atermal tasarım</span></p>
+<h3><a href="posts/civata-dis-baglanti-noktasi.html">Dişli delikte vida nereden tutunur? Atermal pulda belirsizlik payı</a></h3>
+<p class="pc-ex">Atermal pul kalınlığı, vidanın dişli parçaya hangi noktada tutunduğuna bağlıdır ve bu nokta tam bilinmez. Bilinmezliği asimetrik bir bant olarak almak, ön gerilmedeki olası değişimi göstermek ve dayanıklı pul kalınlığını normal dağılımlı bir Monte Carlo ile bulmak.</p>
+<p class="pc-foot"><span class="pc-date">Aralık 2026</span><span class="vh"> · </span><span class="pc-rt">14 dk okuma</span><span class="pc-links"><a href="posts/civata-dis-baglanti-noktasi.html">Yazıyı oku</a></span></p>
+</div>
+</article>
+<article class="card post-card feed" data-q="Vidalı bağlantıyı pul ile atermal yapmak Çelik vida alüminyum parçayı sıkıyorsa, sıcaklık değiştikçe ön gerilme de değişir: soğukta azalır, sıcakta artar. Doğru malzemeden ve doğru kalınlıkta bir pul bu farkı kapatabilir. Koşul, CTE kuralı ve bir M4 örneği. Opto-mekanik Vida bağlantısı Atermal tasarım" data-tags="Opto-mekanik|Vida bağlantısı|Atermal tasarım">
+<a aria-hidden="true" class="pc-img" href="posts/civata-atermal.html" tabindex="-1"><img alt="" height="598" loading="lazy" src="assets/civata-atermal-sicaklik.png" width="1268"/></a>
+<div class="pc-body">
+<p class="pc-meta"><span class="tag">Opto-mekanik</span> <span class="tag">Vida bağlantısı</span> <span class="tag">Atermal tasarım</span></p>
+<h3><a href="posts/civata-atermal.html">Vidalı bağlantıyı pul ile atermal yapmak</a></h3>
+<p class="pc-ex">Çelik vida alüminyum parçayı sıkıyorsa, sıcaklık değiştikçe ön gerilme de değişir: soğukta azalır, sıcakta artar. Doğru malzemeden ve doğru kalınlıkta bir pul bu farkı kapatabilir. Koşul, CTE kuralı ve bir M4 örneği.</p>
+<p class="pc-foot"><span class="pc-date">Aralık 2026</span><span class="vh"> · </span><span class="pc-rt">7 dk okuma</span><span class="pc-links"><a href="posts/civata-atermal.html">Yazıyı oku</a></span></p>
+</div>
+</article>
+<article class="card post-card feed" data-q="Cıvata bağlantısında şok yükü: bir M4 flanş örneği Üç M4 vidayla tutulan 0.7 kg'lık bir optik alt montaj 120 g şoka dayanır mı, vida hangi torkla sıkılmalı? Yükün vidalara dağılımı, torktan ön gerilme, yük paylaşımı, NASA-STD-5020B kontrolleri ve tork penceresi; bu örnekte sınırı şok değil sıkma anı koyuyor. Opto-mekanik Vida bağlantısı Hesaplama araçları" data-tags="Opto-mekanik|Vida bağlantısı|Hesaplama araçları">
+<a aria-hidden="true" class="pc-img" href="posts/civata-sok-yuku.html" tabindex="-1"><img alt="" height="381" loading="lazy" src="assets/sok-yerlesim.svg" width="586"/></a>
+<div class="pc-body">
+<p class="pc-meta"><span class="tag">Opto-mekanik</span> <span class="tag">Vida bağlantısı</span> <span class="tag">Hesaplama araçları</span></p>
+<h3><a href="posts/civata-sok-yuku.html">Cıvata bağlantısında şok yükü: bir M4 flanş örneği</a></h3>
+<p class="pc-ex">Üç M4 vidayla tutulan 0.7 kg'lık bir optik alt montaj 120 g şoka dayanır mı, vida hangi torkla sıkılmalı? Yükün vidalara dağılımı, torktan ön gerilme, yük paylaşımı, NASA-STD-5020B kontrolleri ve tork penceresi; bu örnekte sınırı şok değil sıkma anı koyuyor.</p>
+<p class="pc-foot"><span class="pc-date">Aralık 2026</span><span class="vh"> · </span><span class="pc-rt">5 dk okuma</span><span class="pc-links"><a href="posts/civata-sok-yuku.html">Yazıyı oku</a></span></p>
+</div>
+</article>
+<article class="card post-card feed" data-q="Lens tutucunun köşesi neden önemli? Bir lensi vida dişli bir tutucu halkayla sıkıştırırken camdaki gerilmeyi belirleyen şey yalnız ön yük değildir; halkanın lense hangi geometriyle değdiği de çok şey değiştirir. Keskin köşe, teğet, toroidal ve küresel temas arasındaki fark ve bunu hesaplamanın kısa yolu. Opto-mekanik Lens montajı Temas gerilmesi" data-tags="Opto-mekanik|Lens montajı|Temas gerilmesi">
+<a aria-hidden="true" class="pc-img" href="posts/tutucu-temas.html" tabindex="-1"><img alt="" height="600" loading="lazy" src="assets/tutucu-temas.svg" width="540"/></a>
+<div class="pc-body">
+<p class="pc-meta"><span class="tag">Opto-mekanik</span> <span class="tag">Lens montajı</span> <span class="tag">Temas gerilmesi</span></p>
+<h3><a href="posts/tutucu-temas.html">Lens tutucunun köşesi neden önemli?</a></h3>
+<p class="pc-ex">Bir lensi vida dişli bir tutucu halkayla sıkıştırırken camdaki gerilmeyi belirleyen şey yalnız ön yük değildir; halkanın lense hangi geometriyle değdiği de çok şey değiştirir. Keskin köşe, teğet, toroidal ve küresel temas arasındaki fark ve bunu hesaplamanın kısa yolu.</p>
+<p class="pc-foot"><span class="pc-date">Aralık 2026</span><span class="vh"> · </span><span class="pc-rt">4 dk okuma</span><span class="pc-links"><a href="posts/tutucu-temas.html">Yazıyı oku</a></span></p>
+</div>
+</article>
+<article class="card post-card feed" data-q="Bir vidayı sıkınca ne olur? Opto-mekanik bir montajda vida, parçaları birbirine bastıran bir yaydır. Tasarımın asıl sorusu vidanın kopup kopmayacağı değil, ön gerilmenin şok ve sıcaklık altında yeterli kalıp kalmadığıdır: parçalar ayrılmamalı, kaymamalı. Ön gerilme, yük paylaşımı ve sıkma torkunun belirsizliği. Opto-mekanik Vida bağlantısı Hesaplama araçları" data-tags="Opto-mekanik|Vida bağlantısı|Hesaplama araçları">
+<a aria-hidden="true" class="pc-img" href="posts/vida-baglantisi.html" tabindex="-1"><img alt="" height="290" loading="lazy" src="assets/vida-diyagram.svg" width="560"/></a>
+<div class="pc-body">
+<p class="pc-meta"><span class="tag">Opto-mekanik</span> <span class="tag">Vida bağlantısı</span> <span class="tag">Hesaplama araçları</span></p>
+<h3><a href="posts/vida-baglantisi.html">Bir vidayı sıkınca ne olur?</a></h3>
+<p class="pc-ex">Opto-mekanik bir montajda vida, parçaları birbirine bastıran bir yaydır. Tasarımın asıl sorusu vidanın kopup kopmayacağı değil, ön gerilmenin şok ve sıcaklık altında yeterli kalıp kalmadığıdır: parçalar ayrılmamalı, kaymamalı. Ön gerilme, yük paylaşımı ve sıkma torkunun belirsizliği.</p>
+<p class="pc-foot"><span class="pc-date">Aralık 2026</span><span class="vh"> · </span><span class="pc-rt">4 dk okuma</span><span class="pc-links"><a href="posts/vida-baglantisi.html">Yazıyı oku</a></span></p>
+</div>
+</article>
+<article class="card post-card feed" data-q="Bir yapıştırma tasarımını dört adımda girmek Athermal bağ hesabında sonucu belirleyen girdiler belli bir sıra izler: önce malzemeler, sonra geometri, sonra ortam. Aracın adım adım giriş penceresi bu sırayı izliyor ve sonunda kararı, çizime yazılacak kalınlığı ve ne yapılması gerektiğini gösteriyor. Hesaplama araçları Opto-mekanik Yapıştırma" data-tags="Hesaplama araçları|Opto-mekanik|Yapıştırma">
+<a aria-hidden="true" class="pc-img" href="posts/adim-adim.html" tabindex="-1"><img alt="" height="300" loading="lazy" src="assets/adim-adim.svg" width="800"/></a>
+<div class="pc-body">
+<p class="pc-meta"><span class="tag">Hesaplama araçları</span> <span class="tag">Opto-mekanik</span> <span class="tag">Yapıştırma</span></p>
+<h3><a href="posts/adim-adim.html">Bir yapıştırma tasarımını dört adımda girmek</a></h3>
+<p class="pc-ex">Athermal bağ hesabında sonucu belirleyen girdiler belli bir sıra izler: önce malzemeler, sonra geometri, sonra ortam. Aracın adım adım giriş penceresi bu sırayı izliyor ve sonunda kararı, çizime yazılacak kalınlığı ve ne yapılması gerektiğini gösteriyor.</p>
+<p class="pc-foot"><span class="pc-date">Aralık 2026</span><span class="vh"> · </span><span class="pc-rt">3 dk okuma</span><span class="pc-links"><a href="posts/adim-adim.html">Yazıyı oku</a> · <a href="tools/athermal/index.html">Aracı aç</a></span></p>
+</div>
+</article>
+<article class="card post-card feed" data-q="Bir yapıştırma tasarımında önce neye bakmalı? Athermal bir lens yapıştırmasında onlarca girdi ve kontrol var, ama karar çoğu zaman dört soruya dayanır: çözüm var mı, cam kırılır mı, camda ne kadar çekme oluşur, yapıştırıcı dayanır mı? Bu dört soru ve aracın basit görünümü. Opto-mekanik Yapıştırma Hesaplama araçları" data-tags="Opto-mekanik|Yapıştırma|Hesaplama araçları">
+<a aria-hidden="true" class="pc-img" href="posts/dort-kontrol.html" tabindex="-1"><img alt="" height="400" loading="lazy" src="assets/dort-kontrol.svg" width="760"/></a>
+<div class="pc-body">
+<p class="pc-meta"><span class="tag">Opto-mekanik</span> <span class="tag">Yapıştırma</span> <span class="tag">Hesaplama araçları</span></p>
+<h3><a href="posts/dort-kontrol.html">Bir yapıştırma tasarımında önce neye bakmalı?</a></h3>
+<p class="pc-ex">Athermal bir lens yapıştırmasında onlarca girdi ve kontrol var, ama karar çoğu zaman dört soruya dayanır: çözüm var mı, cam kırılır mı, camda ne kadar çekme oluşur, yapıştırıcı dayanır mı? Bu dört soru ve aracın basit görünümü.</p>
+<p class="pc-foot"><span class="pc-date">Aralık 2026</span><span class="vh"> · </span><span class="pc-rt">4 dk okuma</span><span class="pc-links"><a href="posts/dort-kontrol.html">Yazıyı oku</a> · <a href="tools/athermal/index.html">Aracı aç</a></span></p>
+</div>
+</article>
+<article class="card post-card feed" data-q="Doğru cevabını bilmediğin bir hesabı nasıl sınarsın? Bir mühendislik hesap aracında beklenen sonucu her girdi için önceden bilemeyiz, ama girdiler arasındaki ilişkileri biliriz. Bu ilişkileri teste dönüştüren metamorfik sınama ve athermal bağ aracında bulduğu gerçek hatalar. Hesaplama araçları Doğrulama Opto-mekanik" data-tags="Hesaplama araçları|Doğrulama|Opto-mekanik">
+<a aria-hidden="true" class="pc-img" href="posts/hesap-sinama.html" tabindex="-1"><img alt="" height="320" loading="lazy" src="assets/hesap-sinama.svg" width="800"/></a>
+<div class="pc-body">
+<p class="pc-meta"><span class="tag">Hesaplama araçları</span> <span class="tag">Doğrulama</span> <span class="tag">Opto-mekanik</span></p>
+<h3><a href="posts/hesap-sinama.html">Doğru cevabını bilmediğin bir hesabı nasıl sınarsın?</a></h3>
+<p class="pc-ex">Bir mühendislik hesap aracında beklenen sonucu her girdi için önceden bilemeyiz, ama girdiler arasındaki ilişkileri biliriz. Bu ilişkileri teste dönüştüren metamorfik sınama ve athermal bağ aracında bulduğu gerçek hatalar.</p>
+<p class="pc-foot"><span class="pc-date">Aralık 2026</span><span class="vh"> · </span><span class="pc-rt">5 dk okuma</span><span class="pc-links"><a href="posts/hesap-sinama.html">Yazıyı oku</a> · <a href="tools/athermal/index.html">Aracı aç</a></span></p>
+</div>
+</article>
+<article class="card post-card feed" data-q="Genleşme eğrisini fizikle düzgünleştirmek Titanyumun α(T) eğrisindeki sahte çukur, Grüneisen–Debye modeli, model veriye uymadığında ne yapılıyor, Invar neden modelin dışında, polinomlar neden yetmiyor ve kendi verinize uygulayabileceğiniz α(T) eğri oturtma aracı. Opto-mekanik Malzeme verisi Hesaplama araçları" data-tags="Opto-mekanik|Malzeme verisi|Hesaplama araçları">
+<a aria-hidden="true" class="pc-img" href="posts/alfa-egri-modeli.html" tabindex="-1"><img alt="" height="460" loading="lazy" src="assets/alfa-model-ti.svg" width="800"/></a>
+<div class="pc-body">
+<p class="pc-meta"><span class="tag">Opto-mekanik</span> <span class="tag">Malzeme verisi</span> <span class="tag">Hesaplama araçları</span></p>
+<h3><a href="posts/alfa-egri-modeli.html">Genleşme eğrisini fizikle düzgünleştirmek</a></h3>
+<p class="pc-ex">Titanyumun α(T) eğrisindeki sahte çukur, Grüneisen–Debye modeli, model veriye uymadığında ne yapılıyor, Invar neden modelin dışında, polinomlar neden yetmiyor ve kendi verinize uygulayabileceğiniz α(T) eğri oturtma aracı.</p>
+<p class="pc-foot"><span class="pc-date">Kasım 2026</span><span class="vh"> · </span><span class="pc-rt">6 dk okuma</span><span class="pc-links"><a href="posts/alfa-egri-modeli.html">Yazıyı oku</a> · <a href="tools/alfa-egri/index.html">Aracı aç</a></span></p>
+</div>
+</article>
+<article class="card post-card feed" data-q="Yuvanın genleşme katsayısı da sabit değil Aynı metal için kaynaklar neden farklı α veriyor, sıcaklığa bağlı tablolar birkaç kaynaktan nasıl kuruldu, bunun bağ kalınlığına etkisi ve v3.0'da yuva ve yapıştırıcı için α(T). Opto-mekanik Malzeme verisi Hesaplama araçları" data-tags="Opto-mekanik|Malzeme verisi|Hesaplama araçları">
+<a aria-hidden="true" class="pc-img" href="posts/yuva-alfa-t.html" tabindex="-1"><img alt="" height="460" loading="lazy" src="assets/yuva-alfa-t.svg" width="800"/></a>
+<div class="pc-body">
+<p class="pc-meta"><span class="tag">Opto-mekanik</span> <span class="tag">Malzeme verisi</span> <span class="tag">Hesaplama araçları</span></p>
+<h3><a href="posts/yuva-alfa-t.html">Yuvanın genleşme katsayısı da sabit değil</a></h3>
+<p class="pc-ex">Aynı metal için kaynaklar neden farklı α veriyor, sıcaklığa bağlı tablolar birkaç kaynaktan nasıl kuruldu, bunun bağ kalınlığına etkisi ve v3.0'da yuva ve yapıştırıcı için α(T).</p>
+<p class="pc-foot"><span class="pc-date">Kasım 2026</span><span class="vh"> · </span><span class="pc-rt">7 dk okuma</span><span class="pc-links"><a href="posts/yuva-alfa-t.html">Yazıyı oku</a></span></p>
+</div>
+</article>
+<article class="card post-card feed" data-q="Camın genleşme katsayısı sabit değil Katalogdaki tek α değerinin neyi anlattığı, sıcaklığa bağlı α(T) tablolarının bağ kalınlığını nasıl değiştirdiği ve araçta kendi verinizi nasıl girebileceğiniz. Opto-mekanik Malzeme verisi Hesaplama araçları" data-tags="Opto-mekanik|Malzeme verisi|Hesaplama araçları">
+<a aria-hidden="true" class="pc-img" href="posts/alfa-t.html" tabindex="-1"><img alt="" height="460" loading="lazy" src="assets/alfa-t.svg" width="800"/></a>
+<div class="pc-body">
+<p class="pc-meta"><span class="tag">Opto-mekanik</span> <span class="tag">Malzeme verisi</span> <span class="tag">Hesaplama araçları</span></p>
+<h3><a href="posts/alfa-t.html">Camın genleşme katsayısı sabit değil</a></h3>
+<p class="pc-ex">Katalogdaki tek α değerinin neyi anlattığı, sıcaklığa bağlı α(T) tablolarının bağ kalınlığını nasıl değiştirdiği ve araçta kendi verinizi nasıl girebileceğiniz.</p>
+<p class="pc-foot"><span class="pc-date">Kasım 2026</span><span class="vh"> · </span><span class="pc-rt">4 dk okuma</span><span class="pc-links"><a href="posts/alfa-t.html">Yazıyı oku</a></span></p>
+</div>
+</article>
+<article class="card post-card feed" data-q="Camda basma gerçekten zararsız mı? v2.10'da camda basmanın oluşturduğu çekme hesaba nasıl girdi ve sonucu ne kadar değiştirdi. Opto-mekanik Yapıştırma Hesaplama araçları" data-tags="Opto-mekanik|Yapıştırma|Hesaplama araçları">
+<a aria-hidden="true" class="pc-img" href="posts/camda-basma.html" tabindex="-1"><img alt="" height="500" loading="lazy" src="assets/basma-cekme.svg" width="800"/></a>
+<div class="pc-body">
+<p class="pc-meta"><span class="tag">Opto-mekanik</span> <span class="tag">Yapıştırma</span> <span class="tag">Hesaplama araçları</span></p>
+<h3><a href="posts/camda-basma.html">Camda basma gerçekten zararsız mı?</a></h3>
+<p class="pc-ex">v2.10'da camda basmanın oluşturduğu çekme hesaba nasıl girdi ve sonucu ne kadar değiştirdi.</p>
+<p class="pc-foot"><span class="pc-date">Kasım 2026</span><span class="vh"> · </span><span class="pc-rt">5 dk okuma</span><span class="pc-links"><a href="posts/camda-basma.html">Yazıyı oku</a></span></p>
+</div>
+</article>
+<article class="card post-card feed" data-q="Athermal yapıştırma tasarımı Optiği metal yuvaya yapıştırırken bağ kalınlığı neden önemli, literatürdeki modeller neyi varsayıyor ve bunları bir araya getiren bir hesap aracını nasıl kurup doğruladım. Mekanik tasarım Athermalizasyon" data-tags="Mekanik tasarım|Athermalizasyon">
+<a aria-hidden="true" class="pc-img" href="posts/athermal-bonding.html" tabindex="-1"><img alt="" height="760" loading="lazy" src="assets/athermal-demo.png" width="1280"/></a>
+<div class="pc-body">
+<p class="pc-meta"><span class="tag">Mekanik tasarım</span> <span class="tag">Athermalizasyon</span></p>
+<h3><a href="posts/athermal-bonding.html">Athermal yapıştırma tasarımı</a></h3>
+<p class="pc-ex">Optiği metal yuvaya yapıştırırken bağ kalınlığı neden önemli, literatürdeki modeller neyi varsayıyor ve bunları bir araya getiren bir hesap aracını nasıl kurup doğruladım.</p>
+<p class="pc-foot"><span class="pc-date">Kasım 2026</span><span class="vh"> · </span><span class="pc-rt">3 dk okuma</span><span class="pc-links"><a href="posts/athermal-bonding.html">Yazıyı oku</a> · <a href="tools.html">Hesaplama araçları</a></span></p>
+</div>
+</article>
+<article class="card post-card feed soon">
+<div class="pc-body">
+<p class="pc-meta"><span class="tag">Yakında</span></p>
+<h3>Yeni yazılar</h3>
+<p>Mekanik tasarım, toleranslandırma, analiz ve üretim üzerine yeni yazılar burada yayınlanacak.</p>
+</div>
+</article>
+</div>
+</section>
+<section aria-labelledby="h-band" class="card band">
+<div aria-hidden="true" class="band-art"></div>
+<div class="band-txt">
+<h2 class="band-h" id="h-band">Hesaplama araçları</h2>
+<p>Tarayıcıda çalışan mühendislik hesap araçları. Kurulum gerekmez; girdileriniz hiçbir yere gönderilmez.</p>
+</div>
+<a class="btn pri" href="tools.html">Araçları gör</a>
+</section>
+</div>
+</div>
+</main>
+<footer class="wrap">
+<p><span translate="no">© 2026 Volkan Arslan</span> · <a href="license.html">Lisans</a> · <a href="https://www.linkedin.com/in/arslanvolkan" rel="noopener noreferrer" target="_blank">LinkedIn</a> · <a class="site-mail" href="#">e-posta</a></p>
+<p>Temayı sağ üstteki menüden değiştirebilirsiniz. Yılbaşı temasında kar topu, kardan adam, süsler ve iki kedi var.</p>
+</footer>
+</div>
+<script src="assets/i18n/araclar.js"></script>
+<script src="assets/i18n/tasarim.js"></script>
 <script src="assets/i18n/kartlar.js"></script>
 <script src="assets/site.js"></script>
+<script src="assets/design.js"></script>
 </body>
 </html>
