@@ -285,6 +285,20 @@ body{background:var(--bg)}
 #app.site .card.post{padding:34px clamp(22px, 4vw, 52px) 30px}
 #app.site .post>p,#app.site .post li{font-size:17px;line-height:1.72}
 
+/* formüller (formul.js) */
+.mt-src[hidden]{display:none}
+.mt-v{white-space:nowrap}
+.mt sub{font-size:.72em;line-height:0;vertical-align:baseline;position:relative;top:.28em;margin-left:.04em}
+.mt-l{display:block}
+.mt-l+.mt-l{margin-top:6px}
+.mt-f{display:inline-block;vertical-align:middle;text-align:center;line-height:1.45;margin:3px .15em;max-width:100%}
+.mt-n,.mt-d{display:block;padding:0 .35em}
+.mt-n{border-bottom:1.3px solid currentColor;padding-bottom:3px}
+.mt-d{padding-top:3px}
+.mt-r{position:relative;display:inline-block;vertical-align:middle;padding-left:12px;max-width:100%;box-sizing:border-box}
+.mt-rs{position:absolute;left:0;top:0;width:12px;height:100%}
+.mt-rb{display:inline-block;border-top:1.3px solid currentColor;padding:2px .15em 0}
+.mt-h{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 #app.site .post h3{font-family:var(--serif);font-size:24px;line-height:1.25;letter-spacing:-.012em;font-weight:700;margin:34px 0 10px;scroll-margin-top:calc(var(--hdr, 64px) + 20px)}
 #app.site .post h3:first-of-type{margin-top:22px}
 #app.site .post-fig{margin:18px 0 22px}
@@ -305,8 +319,8 @@ body{background:var(--bg)}
 .toc-list a[aria-current="true"]{color:var(--accent) !important;border-left-color:var(--accent);font-weight:600}
 .rel-list li+li{margin-top:12px}
 .rel-list a{display:flex;gap:12px;align-items:center;text-decoration:none;color:var(--ink) !important}
-.rel-img{flex:none;width:76px;height:54px;border-radius:8px;background:var(--well);display:grid;place-items:center;padding:4px;box-sizing:border-box}
-.rel-img img{max-width:100%;max-height:100%;object-fit:contain}
+.rel-img{flex:none;width:76px;height:54px;border-radius:8px;background:var(--well);padding:4px;box-sizing:border-box;overflow:hidden}
+.rel-img img{display:block;width:100%;height:100%;object-fit:contain}
 .rel-t{display:flex;flex-direction:column;gap:3px;min-width:0}
 .rel-h{font-size:14px;font-weight:600;line-height:1.35;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;line-clamp:3;overflow:hidden}
 .rel-a:hover .rel-h,.rel-list a:hover .rel-h{color:var(--accent)}

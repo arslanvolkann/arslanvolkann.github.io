@@ -75,12 +75,13 @@
 <p class="post-back"><a href="../index.html">← Tüm yazılar</a></p>
 <p class="pc-meta"><span class="tag">Opto-mekanik</span> <span class="tag">Vida bağlantısı</span> <span class="tag">Hesaplama araçları</span></p>
 <h2 class="post-title" id="postTitle">Cıvata bağlantısında şok yükü: bir M4 flanş örneği</h2>
-<p class="ph-meta"><span class="pc-date">Aralık 2026</span><span class="vh"> · </span><span class="pc-rt">5 dk okuma</span></p>
+<p class="ph-meta"><span class="pc-date">Aralık 2026</span><span class="vh"> · </span><span class="pc-rt">6 dk okuma</span></p>
 </div>
 </header><article aria-labelledby="postTitle" class="card post"><h3 id="problem">Problem</h3>
 <p>Bir optik alt montaj, üç vidayla bir taşıyıcıya bağlanıyor. Montajın kütlesi 0.7 kg ve ağırlık merkezi vida grubunun merkezinde değil. Montaj her eksende 120 g şok yüküne dayanmalı. Vidalar ISO 4762 M4, A2-70 paslanmaz; hem sıkılan parça hem dişli parça alüminyum 6061-T6. Vidalar 2 N·m ile sıkılıyor.</p>
 <p>Soru basit: bu bağlantı şoku taşır mı, ve vida hangi torkla sıkılmalı?</p>
-<p>Bu yazıdaki bütün sayılar Cıvata Bağlantısı Hesabı aracının bu girdilerle verdiği sonuçlardır. Hesap NASA-STD-5020B (2021) yöntemine göre yapıldı.</p>
+<p>Bu yazıdaki bütün sayılar Cıvata Bağlantısı Hesabı aracının (v1.6) bu girdilerle ve yağsız vidayla verdiği sonuçlardır. Hesap NASA-STD-5020B (2021) yöntemine göre yapıldı.</p>
+<p>Araç açılışta yağlı vida (±%25) ile hesaplar. Buradaki sayıları görmek için Advanced modunda "Sıkma yöntemi" alanından "Tork anahtarı, yağsız / olduğu gibi (Γ = %35)" seçilir.</p>
 <figure class="post-fig"><img alt="Vida yerleşimi: üç vida (S1–S3, koordinatlar mm), ağırlık merkezi CG (artı işaretli daire) ve vida grubunun merkezi (çarpı). Kırmızı halka kritik vidadır (S2)." loading="lazy" src="../assets/sok-yerlesim.svg"/><figcaption>Vida yerleşimi: üç vida (S1–S3, koordinatlar mm), ağırlık merkezi CG (artı işaretli daire) ve vida grubunun merkezi (çarpı). Kırmızı halka kritik vidadır (S2).</figcaption></figure>
 <h3 id="1-sok-yuku-vidalara-nasil-dagilir">1. Şok yükü vidalara nasıl dağılır?</h3>
 <p>120 g'de 0.7 kg'lık montaja yaklaşık 824 N atalet kuvveti gelir. Ağırlık merkezi vida düzleminden yaklaşık 30 mm uzakta olduğundan, bu kuvvet bağlantıya bir de moment getirir. Moment, vidaların bir kısmını çeker, bir kısmını rahatlatır.</p>
@@ -91,11 +92,14 @@
 <p>F_V = T / (K · d)</p>
 <p>K = 0.3 alındı; bu, Shigley'de kaplamasız, siyah yüzeyli vidalar için verilen değerdir (Shigley 2011, Tablo 8-15). Tabloda paslanmaz A2 vida için ayrı bir değer yok; bu vidada K test edilmeden belirsizdir ve aşağıdaki tork penceresi doğrudan K'ye bağlıdır. 2 N·m'de nominal ön gerilme:</p>
 <p>F_V = 2 / (0.3 × 0.004) ≈ 1667 N</p>
-<p>Tork anahtarıyla sıkmada ön gerilme saçılımı, test verisi yoksa ±%25 alınır (NASA-STD-5020B, Tablo 3). Standart güvenlik katsayısını ön gerilmeye uygulamaz; bunun yerine saçılımı iki uca taşır (Denk. 3–4):</p>
+<p>Vidalar yağsız sıkılıyor. Tork kontrollü sıkmada ön gerilme saçılımı yağsız vidada ±%35, yağlı vidada ±%25 alınır (NASA-STD-5020B, Tablo 3). Standart bu değerleri, test verisi yerine, yalnız ayrılma açısından kritik olmayan bağlantılar için verir; bunun bu örnekteki sonucu 4. bölümde.</p>
+<p>±%35, tork anahtarının hatası değildir: aynı torkla sıkılan vidalarda ön gerilmenin toplam saçılımıdır. Tork anahtarının kendisi için izin verilen en büyük sapma, 10 N·m ve altında ±%6'dır (ISO 6789-1:2017, Tablo 3 ve 4).</p>
+<p>Standart güvenlik katsayısını ön gerilmeye uygulamaz; bunun yerine saçılımı iki uca taşır (Denk. 3–4):</p>
 <ul>
-<li>F_V,max = (1 + 0.25) · 1667 ≈ 2083 N → vidanın dayanım kontrolleri</li>
-<li>F_V,min = (1 − 0.25) · 1667 ≈ 1250 N → ayrılma kontrolü</li>
+<li>F_V,max = (1 + 0.35) · 1667 ≈ 2250 N → vidanın dayanım kontrolleri</li>
+<li>F_V,min = (1 − 0.05) · (1 − 0.35) · 1667 ≈ 1029 N → ayrılma kontrolü</li>
 </ul>
+<p>Alt uçtaki %5, sıkmadan hemen sonraki kısa süreli gevşeme payıdır; standart bunu sıkılan parçaların hepsi metal olan bağlantılar için verir (Tablo 1).</p>
 <p>Burada ön gerilme, şok yükünün yaklaşık beş katı. Bu oran sonucu belirliyor.</p>
 <h3 id="3-yukun-ne-kadari-vidaya-biner">3. Yükün ne kadarı vidaya biner?</h3>
 <p>Vida ve sıkılan parçalar iki yay gibi çalışır. Vida sertliği k_b = 225.9 kN/mm (Shigley 2011, Denk. 8-17), sıkılan parçaların sertliği k_m = 383.3 kN/mm (Shigley 2011, Denk. 8-21). Yük payı:</p>
@@ -106,26 +110,28 @@
 <div class="post-table"><table>
 <thead><tr><th>Kontrol</th><th>SF</th><th>Gereken</th><th>Kaynak</th></tr></thead>
 <tbody>
-<tr><th scope="row">Vida, sıkma anı</th><td>1.1</td><td>1.0</td><td>VDI 2230, ν = 0.9</td></tr>
+<tr><th scope="row">Vida, sıkma anı</th><td>1.01</td><td>1.0</td><td>VDI 2230, ν = 0.9</td></tr>
 <tr><th scope="row">Vida, yield</th><td>10.1</td><td>1.25</td><td>5020B Denk. 15–18</td></tr>
 <tr><th scope="row">Vida, ultimate</th><td>15.7</td><td>1.4</td><td>5020B Denk. 6, 10</td></tr>
-<tr><th scope="row">Vida dişi, stripping</th><td>27</td><td>1.4</td><td>FED-STD-H28/2B alanları</td></tr>
-<tr><th scope="row">Dişli parça stripping, yield</th><td>15.5</td><td>1.25</td><td>FED-STD-H28/2B alanları</td></tr>
-<tr><th scope="row">Ayrılma (separation)</th><td>3.2</td><td>1.25</td><td>5020B Denk. 19</td></tr>
+<tr><th scope="row">Vida dişi, stripping</th><td>25.3</td><td>1.4</td><td>FED-STD-H28/2B alanları</td></tr>
+<tr><th scope="row">Dişli parça stripping, yield</th><td>14.6</td><td>1.25</td><td>FED-STD-H28/2B alanları</td></tr>
+<tr><th scope="row">Ayrılma (separation)</th><td>2.6</td><td>1.25</td><td>5020B Denk. 19</td></tr>
 <tr><th scope="row">Vida başı yüzey basıncı</th><td>14.6</td><td>1.0</td><td>VDI 2230 p_G</td></tr>
 </tbody>
 </table></div>
 <p>Yanal yükü, sürtünme yerine iki Ø4 mm pim taşıyor; pimlerde de pay geniş. Pim konumları girilmediği için bu hesapta pimlerin burulma yükü yok; ağırlık merkezi pimlerin ortasında değilse pim yükü daha büyük olur.</p>
-<p>Bütün kontroller geçiyor. Ama dikkat çeken satır ilki: şok yükü kontrollerinde güvenlik katsayıları 3 ile 27 arasında, sıkma anında ise yalnız 1.1.</p>
-<p>Sıkma anı kontrolü, en büyük ön gerilmede (2083 N) vidanın çekme ve burulma altındaki eşdeğer gerilmesini akma dayanımının %90'ıyla karşılaştırır: 369.8 MPa ≤ 0.9 × 450 MPa = 405 MPa. Bu kontrolün şok yüküyle ilgisi yok; vida yalnız sıkılırken zorlanıyor.</p>
+<p>Şok yükü kontrollerinde dış yük ayrıca 1.15'lik bağlantı katsayısıyla (fitting factor) çarpılıyor; standart, ayrılma-kritik bağlantının ayrılma kontrolünde en az bu değeri öngörür (§4.2.2). Ayrılma satırı böyle çıkıyor: 1029 / (1.15 · 339.8) ≈ 2.6.</p>
+<p>Bütün sayısal kontroller geçiyor. Ama dikkat çeken satır ilki: şok yükü kontrollerinde güvenlik katsayıları 2.6 ile 25 arasında, sıkma anında ise yalnız 1.01.</p>
+<p>Araç yine de genel kararı KOŞULLU veriyor. Bunun nedeni geçmeyen bir kontrol değil, saçılım değerinin kaynağıdır. Araç bu bağlantıyı ayrılma-kritik kabul ediyor: parçalar ayrılırsa optik hizalama bozulur. Standart böyle bir bağlantıda saçılımın test verisinden alınmasını ister (Tablo 3). Bu yüzden buradaki ±%35 bir ön tasarım kabulüdür; aynı vida, malzeme ve yüzey durumuyla yapılacak bir tork–ön gerilme testinin sonucuyla değiştirilmelidir.</p>
+<p>Sıkma anı kontrolü, en büyük ön gerilmede (2250 N) vidanın çekme ve burulma altındaki eşdeğer gerilmesini akma dayanımının %90'ıyla karşılaştırır: 399.4 MPa ≤ 0.9 × 450 MPa = 405 MPa. Bu kontrolün şok yüküyle ilgisi yok; vida yalnız sıkılırken zorlanıyor.</p>
 <p>Yield ve ultimate satırlarında güvenlik katsayıları yüksek çıkıyor, çünkü 5020B'nin yönteminde bu bağlantı önce ayrılır, sonra kopar (Denk. 6). Ayrılmadan önce vidaya dış yükün yalnız Φ kadarı biner.</p>
 <h3 id="5-tork-penceresi">5. Tork penceresi</h3>
 <p>Her kontrol izin verilen torka bir sınır koyar. Ayrılma alt sınırı belirler; diğerleri üst sınırı:</p>
 <ul>
-<li>Alt sınır (ayrılma): 0.78 N·m</li>
-<li>Üst sınır (sıkma anı): 2.19 N·m</li>
+<li>Alt sınır (ayrılma): 0.95 N·m</li>
+<li>Üst sınır (sıkma anı): 2.03 N·m</li>
 </ul>
-<p>Tork bu iki değer arasında olmalı. Araç, üst sınırın biraz altında 2.15 N·m öneriyor (0.05 N·m'ye aşağı yuvarlama, aracın kendi kuralı). Pencere geniş: alt sınır, üst sınırın yarısından az.</p>
+<p>Tork bu iki değer arasında olmalı. Araç, üst sınırın hemen altında 2 N·m öneriyor (0.05 N·m'ye aşağı yuvarlama, aracın kendi kuralı); bu, örnekte uygulanan tork. Alt sınır, üst sınırın yarısından az, yani torku düşürmeye yer var; ama yükseltmeye yer yok.</p>
 <figure class="post-fig"><img alt="Tork penceresi: her çubuk bir kontrolün izin verdiği nominal torku gösterir (N·m). Koyu çubuk üst sınırı belirleyen kontroldür; kahverengi çubuk ayrılmanın verdiği alt sınırdır. Yeşil bant izin verilen aralık, dikey çizgi uygulanan 2 N·m'dir." loading="lazy" src="../assets/sok-tork.svg"/><figcaption>Tork penceresi: her çubuk bir kontrolün izin verdiği nominal torku gösterir (N·m). Koyu çubuk üst sınırı belirleyen kontroldür; kahverengi çubuk ayrılmanın verdiği alt sınırdır. Yeşil bant izin verilen aralık, dikey çizgi uygulanan 2 N·m'dir.</figcaption></figure>
 <h3 id="ne-ogrendik">Ne öğrendik?</h3>
 <p>Bu bağlantıda şok yükü sınırlayıcı değil. Belirleyici olan, vidanın sıkılırken taşıdığı gerilme. Ön gerilme şok yükünün yaklaşık beş katı olduğundan, ayrılma payı geniş ve vidaya binen ek yük küçük.</p>
@@ -135,6 +141,7 @@
 <h3 id="kaynaklar">Kaynaklar</h3>
 <ul>
 <li>NASA-STD-5020B, Requirements for Threaded Fastening Systems in Spaceflight Hardware, 2021.</li>
+<li>ISO 6789-1:2017, Assembly tools for screws and nuts — Hand torque tools, Part 1.</li>
 <li>R. G. Budynas, J. K. Nisbett, Shigley's Mechanical Engineering Design, 9. baskı, McGraw-Hill, 2011, Bölüm 8.</li>
 <li>FED-STD-H28/2B, Screw-Thread Standards for Federal Services, Section 2.</li>
 <li>VDI 2230 Blatt 1:2015, Systematic calculation of highly stressed bolted joints (p_G değerleri ikincil kaynaktan: Bossard f-040).</li>
@@ -168,5 +175,6 @@
 <script src="../assets/i18n/civata-sok-yuku.js"></script>
 <script src="../assets/site.js"></script>
 <script src="../assets/design.js"></script>
+<script src="../assets/formul.js"></script>
 </body>
 </html>
