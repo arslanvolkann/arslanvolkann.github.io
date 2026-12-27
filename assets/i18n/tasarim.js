@@ -1,6 +1,6 @@
 /* tasarim.js — yeni görünümün arayüz metinleri (TR kaynak → EN, DE). TASLAK 2026-12-18 */
 (function(o){var t=window.ATH_I18N_X=window.ATH_I18N_X||{};for(var k in o)t[k]=o[k]})({
-"Yazılarda ara…":["Search posts…","Beiträge durchsuchen…"],
+"Yazılarda ara…":["Search posts…","Beiträge suchen…"],
 "Yazılarda ara":["Search posts","Beiträge durchsuchen"],
 "Ara":["Search","Suchen"],
 "Öne çıkanlar":["Highlights","Highlights"],

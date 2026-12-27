@@ -112,6 +112,7 @@ window.ATH_I18N={"langs":["en","de"],"n":[],"t":{"Athermal Bağ Hesabı":["Ather
   function tr(str) {
     if (lang === "tr" || !str) return str;
     var m = /^(\s*)([\s\S]*?)(\s*)$/.exec(str), core = m[2].replace(/\s+/g, " ");
+    if (lang === "de" && /^[-−±]?\d+\.\d+$/.test(core)) return m[1] + core.replace(".", ",") + m[3];   // yalnız sayı olan hücre: Almancada ondalık virgül
     if (!core || !/[A-Za-zÀ-ɏͰ-Ͽ]{2}/.test(core)) return str;
     var i = li(), r = lk(core, i);
     if (r === null) r = trJoin(core, i);
