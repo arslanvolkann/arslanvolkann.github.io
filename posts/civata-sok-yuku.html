@@ -77,7 +77,9 @@
 <h2 class="post-title" id="postTitle">Cıvata bağlantısında şok yükü: bir M4 flanş örneği</h2>
 <p class="ph-meta"><span class="pc-date">Aralık 2026</span><span class="vh"> · </span><span class="pc-rt">6 dk okuma</span></p>
 </div>
-</header><article aria-labelledby="postTitle" class="card post"><h3 id="problem">Problem</h3>
+</header><nav aria-labelledby="h-tocm" class="card toc-m"><details><summary id="h-tocm">Bu yazıda</summary>
+<ol class="toc-list"><li><a href="#problem">Problem</a></li><li><a href="#1-sok-yuku-vidalara-nasil-dagilir">1. Şok yükü vidalara nasıl dağılır?</a></li><li><a href="#2-torktan-on-gerilmeye">2. Torktan ön gerilmeye</a></li><li><a href="#3-yukun-ne-kadari-vidaya-biner">3. Yükün ne kadarı vidaya biner?</a></li><li><a href="#4-kontroller">4. Kontroller</a></li><li><a href="#5-tork-penceresi">5. Tork penceresi</a></li><li><a href="#ne-ogrendik">Ne öğrendik?</a></li><li><a href="#kaynaklar">Kaynaklar</a></li></ol>
+</details></nav><article aria-labelledby="postTitle" class="card post"><h3 id="problem">Problem</h3>
 <p>Bir optik alt montaj, üç vidayla bir taşıyıcıya bağlanıyor. Montajın kütlesi 0.7 kg ve ağırlık merkezi vida grubunun merkezinde değil. Montaj her eksende 120 g şok yüküne dayanmalı. Vidalar ISO 4762 M4, A2-70 paslanmaz; hem sıkılan parça hem dişli parça alüminyum 6061-T6. Vidalar 2 N·m ile sıkılıyor.</p>
 <p>Soru basit: bu bağlantı şoku taşır mı, ve vida hangi torkla sıkılmalı?</p>
 <p>Bu yazıdaki bütün sayılar Cıvata Bağlantısı Hesabı aracının (v1.6) bu girdilerle ve yağsız vidayla verdiği sonuçlardır. Hesap NASA-STD-5020B (2021) yöntemine göre yapıldı.</p>
@@ -110,13 +112,13 @@
 <div class="post-table"><table>
 <thead><tr><th>Kontrol</th><th>SF</th><th>Gereken</th><th>Kaynak</th></tr></thead>
 <tbody>
-<tr><th scope="row">Vida, sıkma anı</th><td>1.01</td><td>1.0</td><td>VDI 2230, ν = 0.9</td></tr>
-<tr><th scope="row">Vida, yield</th><td>10.1</td><td>1.25</td><td>5020B Denk. 15–18</td></tr>
-<tr><th scope="row">Vida, ultimate</th><td>15.7</td><td>1.4</td><td>5020B Denk. 6, 10</td></tr>
-<tr><th scope="row">Vida dişi, stripping</th><td>25.3</td><td>1.4</td><td>FED-STD-H28/2B alanları</td></tr>
-<tr><th scope="row">Dişli parça stripping, yield</th><td>14.6</td><td>1.25</td><td>FED-STD-H28/2B alanları</td></tr>
-<tr><th scope="row">Ayrılma (separation)</th><td>2.6</td><td>1.25</td><td>5020B Denk. 19</td></tr>
-<tr><th scope="row">Vida başı yüzey basıncı</th><td>14.6</td><td>1.0</td><td>VDI 2230 p_G</td></tr>
+<tr><th scope="row">Vida, sıkma anı</th><td>1.01</td><td>1.0</td><td class="tx">VDI 2230, ν = 0.9</td></tr>
+<tr><th scope="row">Vida, yield</th><td>10.1</td><td>1.25</td><td class="tx">5020B Denk. 15–18</td></tr>
+<tr><th scope="row">Vida, ultimate</th><td>15.7</td><td>1.4</td><td class="tx">5020B Denk. 6, 10</td></tr>
+<tr><th scope="row">Vida dişi, stripping</th><td>25.3</td><td>1.4</td><td class="tx">FED-STD-H28/2B alanları</td></tr>
+<tr><th scope="row">Dişli parça stripping, yield</th><td>14.6</td><td>1.25</td><td class="tx">FED-STD-H28/2B alanları</td></tr>
+<tr><th scope="row">Ayrılma (separation)</th><td>2.6</td><td>1.25</td><td class="tx">5020B Denk. 19</td></tr>
+<tr><th scope="row">Vida başı yüzey basıncı</th><td>14.6</td><td>1.0</td><td class="tx">VDI 2230 p_G</td></tr>
 </tbody>
 </table></div>
 <p>Yanal yükü, sürtünme yerine iki Ø4 mm pim taşıyor; pimlerde de pay geniş. Pim konumları girilmediği için bu hesapta pimlerin burulma yükü yok; ağırlık merkezi pimlerin ortasında değilse pim yükü daha büyük olur.</p>
@@ -153,7 +155,7 @@
 </nav>
 <section aria-labelledby="h-rel" class="card rel">
 <h2 class="side-h" id="h-rel">İlgili yazılar</h2>
-<ul class="rel-list"><li><a href="../posts/vida-baglantisi.html"><span class="rel-img"><img alt="" height="290" loading="lazy" src="../assets/vida-diyagram.svg" width="560"/></span><span class="rel-t"><span class="rel-h">Bir vidayı sıkınca ne olur?</span><span class="rel-d">Aralık 2026</span></span></a></li><li><a href="../posts/civata-atermal.html"><span class="rel-img"><img alt="" height="598" loading="lazy" src="../assets/civata-atermal-sicaklik.png" width="1268"/></span><span class="rel-t"><span class="rel-h">Vidalı bağlantıyı pul ile atermal yapmak</span><span class="rel-d">Aralık 2026</span></span></a></li><li><a href="../posts/civata-dis-baglanti-noktasi.html"><span class="rel-img"><img alt="" height="384" loading="lazy" src="../assets/civata-c-dagilim.png" width="1208"/></span><span class="rel-t"><span class="rel-h">Dişli delikte vida nereden tutunur? Atermal pulda belirsizlik payı</span><span class="rel-d">Aralık 2026</span></span></a></li></ul>
+<ul class="rel-list"><li><a href="../posts/vida-baglantisi.html"><span class="rel-img cov"><img alt="" height="675" loading="lazy" src="../assets/kapak/vida-baglantisi.webp" width="1200"/></span><span class="rel-t"><span class="rel-h">Bir vidayı sıkınca ne olur?</span><span class="rel-d">Aralık 2026</span></span></a></li><li><a href="../posts/civata-atermal.html"><span class="rel-img cov"><img alt="" height="675" loading="lazy" src="../assets/kapak/civata-atermal.webp" width="1200"/></span><span class="rel-t"><span class="rel-h">Vidalı bağlantıyı pul ile atermal yapmak</span><span class="rel-d">Aralık 2026</span></span></a></li><li><a href="../posts/civata-dis-baglanti-noktasi.html"><span class="rel-img cov"><img alt="" height="675" loading="lazy" src="../assets/kapak/civata-dis-baglanti-noktasi.webp" width="1200"/></span><span class="rel-t"><span class="rel-h">Dişli delikte vida nereden tutunur? Atermal pulda belirsizlik payı</span><span class="rel-d">Aralık 2026</span></span></a></li></ul>
 </section>
 <section aria-labelledby="h-ptool" class="card side-tool">
 <h2 class="side-h" id="h-ptool">Hesap aracı</h2>

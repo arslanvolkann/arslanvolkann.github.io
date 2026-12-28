@@ -7,7 +7,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="color-scheme" content="light dark">
 <meta name="darkreader-lock">
-<script>try{var __t=localStorage.getItem("athermal-bag-hesabi-v14-tema");if(__t===null){var __d=new Date(),__m=__d.getMonth(),__g=__d.getDate();__t=((__m===11&&__g>=15)||(__m===0&&__g<=6))?"holiday":"system"}if(__t==="light"||__t==="dark"||__t==="holiday"){document.documentElement.setAttribute("data-theme",__t);var __v=false;if(__t==="holiday"){var __s=JSON.parse(localStorage.getItem("athermal-bag-hesabi-v14-yilbasi")||"{}").variant,__d=new Date(),__h=__d.getHours()+__d.getMinutes()/60;__v=__s==="day"||(__s!=="night"&&((__h>=6&&__h<9.5?(__h-6)/5.25:(__h>=9.5&&__h<15?1:(__h>=15&&__h<16.5?1-(__h-15)/0.75:0)))>=0.5))}if(__v)document.documentElement.setAttribute("data-hol-var","day");document.documentElement.style.colorScheme=__t==="light"?"only light":(__t==="holiday"?(__v?"light":"dark"):__t);var __mc=document.querySelector('meta[name="color-scheme"]');if(__mc)__mc.content=__t==="light"?"only light":(__t==="holiday"?(__v?"light":"dark"):__t)}}catch(e){}try{var __l=null;try{__l=localStorage.getItem("athermal-bag-hesabi-v14-dil")}catch(e){}if(__l!=="tr"&&__l!=="de"&&__l!=="en"){var __a=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||""];__l="en";for(var __i=0;__i<__a.length;__i++){var __p=String(__a[__i]||"").slice(0,2).toLowerCase();if(__p==="tr"||__p==="de"||__p==="en"){__l=__p;break}}}document.documentElement.setAttribute("lang",__l)}catch(e){document.documentElement.setAttribute("lang","en")}</script>
+<script>try{var __t=localStorage.getItem("va-site-tema")||localStorage.getItem("athermal-bag-hesabi-v14-tema");if(__t===null){var __d=new Date(),__m=__d.getMonth(),__g=__d.getDate();__t=((__m===11&&__g>=15)||(__m===0&&__g<=6))?"holiday":"system"}if(__t==="light"||__t==="dark"||__t==="holiday"){document.documentElement.setAttribute("data-theme",__t);var __v=false;if(__t==="holiday"){var __s=JSON.parse(localStorage.getItem("athermal-bag-hesabi-v14-yilbasi")||"{}").variant,__d=new Date(),__h=__d.getHours()+__d.getMinutes()/60;__v=__s==="day"||(__s!=="night"&&((__h>=6&&__h<9.5?(__h-6)/5.25:(__h>=9.5&&__h<15?1:(__h>=15&&__h<16.5?1-(__h-15)/0.75:0)))>=0.5))}if(__v)document.documentElement.setAttribute("data-hol-var","day");document.documentElement.style.colorScheme=__t==="light"?"only light":(__t==="holiday"?(__v?"light":"dark"):__t);var __mc=document.querySelector('meta[name="color-scheme"]');if(__mc)__mc.content=__t==="light"?"only light":(__t==="holiday"?(__v?"light":"dark"):__t)}}catch(e){}try{var __l=null;try{__l=localStorage.getItem("athermal-bag-hesabi-v14-dil")}catch(e){}if(__l!=="tr"&&__l!=="de"&&__l!=="en"){var __a=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||""];__l="en";for(var __i=0;__i<__a.length;__i++){var __p=String(__a[__i]||"").slice(0,2).toLowerCase();if(__p==="tr"||__p==="de"||__p==="en"){__l=__p;break}}}document.documentElement.setAttribute("lang",__l)}catch(e){document.documentElement.setAttribute("lang","en")}</script>
 <style>
 :root{
   color-scheme: light;
@@ -12570,7 +12570,7 @@ window.AthHoliday = (function () {
   window.__athWzDbg = { open: function () { wzOpen($("wzBtn")); }, step: function () { return wz ? wz.step : -1; }, steps: function () { return wzSteps().length; }, draft: function () { return wz ? Object.assign({}, wz.draft) : null; }, errs: function () { return wz ? wzErrs(wz.step) : null; }, wbm: function () { return wz ? wz.wbm : null; }, apply: function (m) { wzApply(m || "full"); }, isOpen: function () { var d = $("wzDlg"); return !!(d && d.open); } };
 
   // ---- tema seçici: Sistem (varsayılan) / Açık / Koyu ----
-  var THEME_KEY = "athermal-bag-hesabi-v14-tema";
+  var THEME_KEY = "va-site-tema", THEME_OLD = "athermal-bag-hesabi-v14-tema";   // tema siteyle ortak anahtarda; aracın eski kendi kaydı yalnız sitede seçim yoksa okunur
   var THEME_ICO = {
     system: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 0 0 17z" fill="currentColor" stroke="none"/></svg>',
     light: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg>',
@@ -12581,7 +12581,7 @@ window.AthHoliday = (function () {
   function themeFixed(t) { return t === "light" || t === "dark" || t === "holiday"; }
   // UX 1.2.1: kayıt yoksa Yılbaşı YALNIZ 15 Aralık – 6 Ocak arasında varsayılan (tarih aralığı kendi çıkarım); diğer zamanlar Otomatik ("system"). Kullanıcı seçimi kaydedilir ve her zaman önceliklidir.
   function themeDefault() { return window.AthHoliday && window.AthHoliday.season && window.AthHoliday.season() ? "holiday" : "system"; }   // sezon kuralı AthHoliday.season (tek kaynak); ilk boyama betiği template.html içinde aynı aralığı kopyalar (test_theme eşitliği denetler)
-  function themeLoad() { try { var t = localStorage.getItem(THEME_KEY); if (t === null) return themeDefault(); return themeFixed(t) ? t : "system"; } catch (e) { return themeDefault(); } }
+  function themeLoad() { try { var t = localStorage.getItem(THEME_KEY) || localStorage.getItem(THEME_OLD); if (t === null) return themeDefault(); return themeFixed(t) ? t : "system"; } catch (e) { return themeDefault(); } }
   function themeApply(t) {
     var r = document.documentElement;
     var cs = t === "holiday" ? "dark" : t;
@@ -12591,11 +12591,13 @@ window.AthHoliday = (function () {
     var b = $("themeBtn"); if (b) b.setAttribute("aria-label", "Tema: " + THEME_NAME[t]);
     document.querySelectorAll("[data-theme-opt]").forEach(function (o) { o.setAttribute("aria-checked", o.getAttribute("data-theme-opt") === t ? "true" : "false"); o.setAttribute("tabindex", o.getAttribute("data-theme-opt") === t ? "0" : "-1"); });
     var hx = $("holMenuX"); if (hx) hx.hidden = t !== "holiday";
-    var se = document.querySelector("[data-theme-opt=holiday] .seas"); if (se) { var st0 = null; try { st0 = localStorage.getItem(THEME_KEY); } catch (e) { /* yok say */ } se.hidden = !(t === "holiday" && st0 === null); }   // sezon otomatiği açıkken menüde açık ifade
+    var se = document.querySelector("[data-theme-opt=holiday] .seas"); if (se) { var st0 = null; try { st0 = localStorage.getItem(THEME_KEY) || localStorage.getItem(THEME_OLD); } catch (e) { /* yok say */ } se.hidden = !(t === "holiday" && st0 === null); }   // sezon otomatiği açıkken menüde açık ifade
     try { if (window.AthHoliday) { if (t === "holiday") window.AthHoliday.start(); else window.AthHoliday.stop(); } } catch (e) { /* tema hatası uygulamayı bozmasın */ }
     measureHeader();
   }
   function themeSet(t) { try { localStorage.setItem(THEME_KEY, t); }   /* "system" de kaydedilir: kayıt yoksa ilk açılış sayılır ve Yılbaşı gelir */ catch (e) { /* yok say */ } themeApply(t); }
+  // geri/ileri ile önbellekten dönen sayfa da sitede son seçilen temayı alır
+  window.addEventListener("pageshow", function (e) { if (e.persisted && themeLoad() !== (document.documentElement.getAttribute("data-theme") || "system")) themeApply(themeLoad()); });
   function wireTheme() {
     var btn = $("themeBtn"), menu = $("themePop"), radios = $("themeMenu"), cur = themeLoad();
     if (window.AthHoliday) window.AthHoliday.onLayout = measureHeader;

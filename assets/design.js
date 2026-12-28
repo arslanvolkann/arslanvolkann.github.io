@@ -132,16 +132,31 @@
   }
 
   /* ---- yazı: içindekiler vurgusu ---- */
-  var toc = document.querySelector(".toc-list");
-  if (toc && "IntersectionObserver" in window) {
-    var links = {}; toc.querySelectorAll("a[href^='#']").forEach(function (a) { links[a.getAttribute("href").slice(1)] = a; });
+  var toc = document.querySelectorAll(".toc-list a[href^='#']");   // iki liste: yan sütun (geniş ekran) ve yazı başındaki açılır kutu (dar ekran)
+  if (toc.length && "IntersectionObserver" in window) {
+    var links = {}; toc.forEach(function (a) { var id = a.getAttribute("href").slice(1); (links[id] = links[id] || []).push(a); });
     var heads = Object.keys(links).map(function (id) { return document.getElementById(id); }).filter(Boolean);
     var mark = function () {
       var y = Math.max(220, window.innerHeight * 0.3), on = heads[0];   // bağlantıyla gidilen başlık, üst menünün altında ~190 px'te durur
       heads.forEach(function (h) { if (h.getBoundingClientRect().top <= y) on = h; });
-      Object.keys(links).forEach(function (id) { if (on && id === on.id) links[id].setAttribute("aria-current", "true"); else links[id].removeAttribute("aria-current"); });
+      Object.keys(links).forEach(function (id) { links[id].forEach(function (a) { if (on && id === on.id) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); }); });
     };
     var raf = 0; window.addEventListener("scroll", function () { if (!raf) raf = requestAnimationFrame(function () { raf = 0; mark(); }); }, { passive: true });
     mark();
   }
+
+  /* ---- yazı: sığmayan tablo yana kayar; devamı olduğu kenar solması ve ipucu satırıyla görünür, klavyeyle de kayar ---- */
+  document.querySelectorAll(".post-table").forEach(function (t) {
+    var hint = null;
+    var upd = function () {
+      var ov = t.scrollWidth > t.clientWidth + 2, l = t.scrollLeft > 2, r = t.scrollLeft + t.clientWidth < t.scrollWidth - 2;
+      if (ov) { t.setAttribute("data-ovl", l && r ? "l r" : l ? "l" : "r"); t.setAttribute("tabindex", "0"); t.setAttribute("role", "region"); if (!t.hasAttribute("aria-label")) t.setAttribute("aria-label", "Yana kaydırılabilen tablo"); }
+      else ["data-ovl", "tabindex", "role", "aria-label"].forEach(function (a) { t.removeAttribute(a); });
+      if (ov && !hint) { hint = document.createElement("p"); hint.className = "tbl-hint"; hint.setAttribute("aria-hidden", "true"); hint.textContent = "Tabloyu yana kaydırın →"; t.parentNode.insertBefore(hint, t.nextSibling); }
+      if (hint) hint.hidden = !ov;
+    };
+    t.addEventListener("scroll", upd, { passive: true });
+    if ("ResizeObserver" in window) { var ro = new ResizeObserver(upd); ro.observe(t); if (t.firstElementChild) ro.observe(t.firstElementChild); } else window.addEventListener("resize", upd);
+    upd();
+  });
 })();

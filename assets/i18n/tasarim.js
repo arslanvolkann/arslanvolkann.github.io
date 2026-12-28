@@ -28,6 +28,8 @@
 "Tüm araçlar":["All tools","Alle Werkzeuge"],
 "Araçları gör":["See the tools","Werkzeuge ansehen"],
 "Bu yazıda":["In this post","In diesem Beitrag"],
+"Tabloyu yana kaydırın →":["Scroll the table sideways →","Tabelle seitlich scrollen →"],
+"Yana kaydırılabilen tablo":["Table, scrolls sideways","Tabelle, seitlich scrollbar"],
 "Hesap aracı":["Calculation tool","Berechnungswerkzeug"],
 "İlgili yazılar":["Related posts","Verwandte Beiträge"],
 "Yazı içeriği ve ilgili yazılar":["Post contents and related posts","Inhalt und verwandte Beiträge"]

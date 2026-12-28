@@ -6,7 +6,7 @@
 <meta name="darkreader-lock">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>α(T) eğri oturtma aracı</title>
-<script>try{var __t=localStorage.getItem("alfa-egri-v1-tema");if(__t===null){var __d=new Date(),__m=__d.getMonth(),__g=__d.getDate();__t=((__m===11&&__g>=15)||(__m===0&&__g<=6))?"holiday":"system"}if(__t==="light"||__t==="dark"||__t==="holiday"){document.documentElement.setAttribute("data-theme",__t);var __v=false;if(__t==="holiday"){var __s=JSON.parse(localStorage.getItem("athermal-bag-hesabi-v14-yilbasi")||"{}").variant,__d=new Date(),__h=__d.getHours()+__d.getMinutes()/60;__v=__s==="day"||(__s!=="night"&&((__h>=6&&__h<9.5?(__h-6)/5.25:(__h>=9.5&&__h<15?1:(__h>=15&&__h<16.5?1-(__h-15)/0.75:0)))>=0.5))}if(__v)document.documentElement.setAttribute("data-hol-var","day");document.documentElement.style.colorScheme=__t==="light"?"only light":(__t==="holiday"?(__v?"light":"dark"):__t);var __mc=document.querySelector('meta[name="color-scheme"]');if(__mc)__mc.content=__t==="light"?"only light":(__t==="holiday"?(__v?"light":"dark"):__t)}}catch(e){}try{var __l=null;try{__l=localStorage.getItem("athermal-bag-hesabi-v14-dil")}catch(e){}if(__l!=="tr"&&__l!=="de"&&__l!=="en"){var __a=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||""];__l="en";for(var __i=0;__i<__a.length;__i++){var __p=String(__a[__i]||"").slice(0,2).toLowerCase();if(__p==="tr"||__p==="de"||__p==="en"){__l=__p;break}}}document.documentElement.setAttribute("lang",__l)}catch(e){document.documentElement.setAttribute("lang","en")}</script>
+<script>try{var __t=localStorage.getItem("va-site-tema")||localStorage.getItem("alfa-egri-v1-tema");if(__t===null){var __d=new Date(),__m=__d.getMonth(),__g=__d.getDate();__t=((__m===11&&__g>=15)||(__m===0&&__g<=6))?"holiday":"system"}if(__t==="light"||__t==="dark"||__t==="holiday"){document.documentElement.setAttribute("data-theme",__t);var __v=false;if(__t==="holiday"){var __s=JSON.parse(localStorage.getItem("athermal-bag-hesabi-v14-yilbasi")||"{}").variant,__d=new Date(),__h=__d.getHours()+__d.getMinutes()/60;__v=__s==="day"||(__s!=="night"&&((__h>=6&&__h<9.5?(__h-6)/5.25:(__h>=9.5&&__h<15?1:(__h>=15&&__h<16.5?1-(__h-15)/0.75:0)))>=0.5))}if(__v)document.documentElement.setAttribute("data-hol-var","day");document.documentElement.style.colorScheme=__t==="light"?"only light":(__t==="holiday"?(__v?"light":"dark"):__t);var __mc=document.querySelector('meta[name="color-scheme"]');if(__mc)__mc.content=__t==="light"?"only light":(__t==="holiday"?(__v?"light":"dark"):__t)}}catch(e){}try{var __l=null;try{__l=localStorage.getItem("athermal-bag-hesabi-v14-dil")}catch(e){}if(__l!=="tr"&&__l!=="de"&&__l!=="en"){var __a=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||""];__l="en";for(var __i=0;__i<__a.length;__i++){var __p=String(__a[__i]||"").slice(0,2).toLowerCase();if(__p==="tr"||__p==="de"||__p==="en"){__l=__p;break}}}document.documentElement.setAttribute("lang",__l)}catch(e){document.documentElement.setAttribute("lang","en")}</script>
 <style>
 /* α(T) eğri aracı — görünüm. Athermal Bağ Hesabı web v3.0 src/style.css'ten kopyalanıp uyarlandı (2026-11-27 anlık kopya):
    açık/koyu tema jetonları, üst çubuk, sekmeler, düzen, girdi alanları, kartlar, grafikler, tema/dil menüsü, yazdırma, α(T) bileşenleri.
@@ -5665,7 +5665,7 @@ window.AthHoliday = (function () {
     if (v !== "doc") setTimeout(paintCharts, 0);
   }
   // ---- tema: Sistem / Açık / Koyu / Yılbaşı — site_src/site_main.js (Athermal ui.js wireTheme ile aynı davranış) kopyası; Yılbaşı modülleri src/holiday*.js ----
-  var THEME_KEY = "alfa-egri-v1-tema";   // aracın kendi tema anahtarı (Athermal ve siteden bağımsız)
+  var THEME_KEY = "va-site-tema", THEME_OLD = "alfa-egri-v1-tema";   // tema siteyle ortak anahtarda; aracın eski kendi kaydı yalnız sitede seçim yoksa okunur
   var THEME_ICO = {
     system: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 0 0 17z" fill="currentColor" stroke="none"/><\/svg>',
     light: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/><\/svg>',
@@ -5675,7 +5675,7 @@ window.AthHoliday = (function () {
   var THEME_NAME = { system: "Sistem", light: "Açık", dark: "Koyu", holiday: "Yılbaşı" };
   function themeFixed(t) { return t === "light" || t === "dark" || t === "holiday"; }
   // v2.10: kayıt yoksa 15 Aralık – 6 Ocak arasında otomatik Yılbaşı (AthHoliday.season, uygulamayla tek kaynak; kayda YAZILMAZ), diğer zamanlar Sistem; kayıtlı seçim her zaman önceliklidir
-  function themeStored() { try { return localStorage.getItem(THEME_KEY); } catch (e) { return null; } }
+  function themeStored() { try { return localStorage.getItem(THEME_KEY) || localStorage.getItem(THEME_OLD); } catch (e) { return null; } }
   function themeSeason() { return !themeFixed(themeStored()) && themeStored() !== "system" && !!(window.AthHoliday && window.AthHoliday.season && window.AthHoliday.season()); }
   function themeLoad() { var t = themeStored(); if (themeFixed(t)) return t; return t === null && themeSeason() ? "holiday" : "system"; }
   function themeApply(t) {
@@ -5691,6 +5691,8 @@ window.AthHoliday = (function () {
     measureHeader();
   }
   function themeSet(t) { try { localStorage.setItem(THEME_KEY, t); } catch (e) { /* yok say */ } themeApply(t); }
+  // geri/ileri ile önbellekten dönen sayfa da sitede son seçilen temayı alır
+  window.addEventListener("pageshow", function (e) { if (e.persisted && themeLoad() !== (document.documentElement.getAttribute("data-theme") || "system")) themeApply(themeLoad()); });
   function wireTheme() {
     var btn = $("themeBtn"), menu = $("themePop"), radios = $("themeMenu");
     if (window.AthHoliday) window.AthHoliday.onLayout = measureHeader;

@@ -34,15 +34,15 @@
   --tag-ink:var(--accent);
   --navy-1:#071226; --navy-2:#0d2547; --navy-3:#123a6e;
   --hero-ink:#f3f7fd; --hero-ink2:#c4d4ea;
-  --well:#f6f8fb;
+  --well:#f6f8fb; --well-feat:#ffffff; --fig-f:none; --fig-b:normal;
   --hdr-bg:color-mix(in srgb, var(--surface) 88%, transparent);
 }
 @media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){ --sh:0 1px 2px rgba(0,0,0,.35), 0 10px 26px -14px rgba(0,0,0,.6); --sh-h:0 2px 6px rgba(0,0,0,.4), 0 16px 36px -14px rgba(0,0,0,.7); --well:#e9eef5; }
+  :root:not([data-theme="light"]){ --sh:0 1px 2px rgba(0,0,0,.35), 0 10px 26px -14px rgba(0,0,0,.6); --sh-h:0 2px 6px rgba(0,0,0,.4), 0 16px 36px -14px rgba(0,0,0,.7); --well:#0c1729; --well-feat:#0c1729; --fig-f:invert(1) hue-rotate(180deg); --fig-b:screen; }
 }
-:root[data-theme="dark"],:root[data-theme="holiday"]{ --sh:0 1px 2px rgba(0,0,0,.35), 0 10px 26px -14px rgba(0,0,0,.6); --sh-h:0 2px 6px rgba(0,0,0,.4), 0 16px 36px -14px rgba(0,0,0,.7); --well:#e9eef5; }
+:root[data-theme="dark"],:root[data-theme="holiday"]{ --sh:0 1px 2px rgba(0,0,0,.35), 0 10px 26px -14px rgba(0,0,0,.6); --sh-h:0 2px 6px rgba(0,0,0,.4), 0 16px 36px -14px rgba(0,0,0,.7); --well:#0c1729; --well-feat:#0c1729; --fig-f:invert(1) hue-rotate(180deg); --fig-b:screen; }
 :root[data-theme="light"]{ --sh:0 1px 2px rgba(15,27,45,.05), 0 6px 22px -12px rgba(15,27,45,.22); --sh-h:0 2px 4px rgba(15,27,45,.06), 0 14px 34px -14px rgba(15,27,45,.34); --well:#f6f8fb; }
-:root[data-theme="holiday"][data-hol-var="day"]{ --sh:0 1px 2px rgba(20,32,46,.06), 0 8px 24px -14px rgba(20,32,46,.3); --well:#f6f9fd; }
+:root[data-theme="holiday"][data-hol-var="day"]{ --sh:0 1px 2px rgba(20,32,46,.06), 0 8px 24px -14px rgba(20,32,46,.3); --well:#f6f9fd; --well-feat:#ffffff; --fig-f:none; --fig-b:normal; }
 :root[data-theme="holiday"]{ --hdr-bg:color-mix(in srgb, var(--surface) 92%, transparent); }
 /* yılbaşı: başlığın altındaki kar tuvali her karede değişir; arka plan bulanıklığı kare süresini artırıp efektlerin otomatik kısılmasına yol açıyordu → kapalı */
 [data-theme="holiday"] #app.site .top{-webkit-backdrop-filter:none;backdrop-filter:none}
@@ -138,17 +138,29 @@ body{background:var(--bg)}
 @keyframes hsIn{from{opacity:0}to{opacity:1}}
 .hs-art,.ph-art,.band-art{position:absolute;inset:0;z-index:-1;background-color:var(--navy-2);background-size:cover;background-position:right center}
 .hs-art::after,.ph-art::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg, rgba(5,13,28,.94) 0%, rgba(6,16,34,.82) 34%, rgba(7,18,38,.35) 62%, rgba(7,18,38,0) 82%)}
-[data-art="lazer"]>.hs-art,[data-art="lazer"]>.ph-art{background-image:url(tasarim/hero-lazer.svg)}
-[data-art="yapistirma"]>.hs-art,[data-art="yapistirma"]>.ph-art{background-image:url(tasarim/hero-yapistirma.svg)}
-[data-art="civata"]>.hs-art,[data-art="civata"]>.ph-art{background-image:url(tasarim/hero-civata.svg)}
-[data-art="alfa"]>.hs-art,[data-art="alfa"]>.ph-art{background-image:url(tasarim/hero-alfa.svg)}
+[data-art="lazer"]>.hs-art,[data-art="lazer"]>.ph-art{background-image:url(tasarim/hero-lazer.webp)}
+[data-art="yapistirma"]>.hs-art,[data-art="yapistirma"]>.ph-art{background-image:url(tasarim/hero-yapistirma.webp)}
+[data-art="civata"]>.hs-art,[data-art="civata"]>.ph-art{background-image:url(tasarim/hero-civata.webp)}
+[data-art="alfa"]>.hs-art,[data-art="alfa"]>.ph-art{background-image:url(tasarim/hero-alfa.webp)}
 .hs-txt{position:relative;max-width:min(560px, 58%);padding:34px 44px 64px}
 #app.site .hs-kicker{display:inline-block;margin:0 0 12px;padding:3px 11px;border-radius:999px;background:rgba(94,170,242,.18);border:1px solid rgba(140,200,255,.35);color:#cfe6ff;font-size:12.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
 #app.site .hs-h{font-family:var(--serif);font-size:clamp(30px, 3.4vw, 44px);line-height:1.08;font-weight:700;letter-spacing:-.02em;margin:0 0 12px;color:#fff}
 #app.site .hs-p{color:var(--hero-ink2);font-size:16px;line-height:1.55;margin:0 0 20px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;line-clamp:3;overflow:hidden}
 #app.site .hs-btns{display:flex;flex-wrap:wrap;gap:10px;margin:0}
-.hs-shot{position:absolute;right:5%;top:50%;width:38%;max-width:430px;transform:translateY(-50%) perspective(1200px) rotateY(-9deg) rotateX(2deg);border-radius:12px;box-shadow:0 30px 60px -20px rgba(0,0,0,.7), 0 0 0 1px rgba(160,200,255,.25);background:#fff;display:block}
-.hs-shot img{display:block;width:100%;height:auto;border-radius:12px}
+/* tablet: metin sütunu biraz geniş ki iki düğme yan yana kalsın; Almancada uzun başlık iki satır olunca düğmeler oklara değmesin */
+@media (min-width:760px) and (max-width:1099px){
+  .hs-vp{height:clamp(352px, 34vw, 410px)}
+  .hs-txt{max-width:min(560px, 60%);padding:24px 12px 64px 44px}
+  html[lang="de"] #app.site .hs-p{-webkit-line-clamp:2;line-clamp:2}
+  .hs-art::after{background:linear-gradient(90deg, rgba(5,13,28,.95) 0%, rgba(6,16,34,.90) 46%, rgba(7,18,38,.42) 64%, rgba(7,18,38,0) 86%)}
+}
+/* yılbaşı temasında orta sütun dar: çizimin ucu metnin sonuna yaklaşır, karartma aynı şekilde sağa uzar */
+@media (min-width:1100px){[data-theme="holiday"] .hs-art::after{background:linear-gradient(90deg, rgba(5,13,28,.95) 0%, rgba(6,16,34,.90) 46%, rgba(7,18,38,.42) 64%, rgba(7,18,38,0) 86%)}}
+@media (min-width:760px) and (max-width:859px){
+  html[lang="de"] #app.site .hs-h{font-size:26px}
+  .hs-art{background-position:right -40px center}
+  #app.site .hs-p{max-width:350px}
+}
 .hs-ctl{position:absolute;left:44px;bottom:18px;display:flex;align-items:center;gap:6px;z-index:2}
 .hs-nav{width:34px;height:34px;border-radius:50%;border:1px solid rgba(190,215,255,.35);background:rgba(8,20,40,.55);color:#e8f1ff;font-size:20px;line-height:1;display:grid;place-items:center;cursor:pointer}
 .hs-nav:hover{background:rgba(30,70,130,.7)}
@@ -162,11 +174,15 @@ body{background:var(--bg)}
 @media (max-width:759px){
   .hs-vp{height:auto;min-height:420px}
   .hs-slide{align-items:flex-end}
-  .hs-art{background-position:68% center}
-  .hs-art::after,.ph-art::after{background:linear-gradient(0deg, rgba(5,13,28,.96) 0%, rgba(6,16,34,.86) 52%, rgba(7,18,38,.25) 100%)}
+  /* telefonda çizim üstte, metin altında: görselin konusu kareye girsin */
+  .hs-slide>.hs-art{background-position:62% 0;background-size:max(100%, 565px) auto;background-color:#040a16}
+  .hs-slide[data-art="yapistirma"]>.hs-art,.hs-slide[data-art="alfa"]>.hs-art{background-position:100% 0}
+  .hs-slide[data-art="civata"]>.hs-art{background-position:86% 0}
+  /* yukarıda çizim açık kalır, çizimin bittiği yerde (telefonda ~232 px) düz lacivertle birleşir */
+  .hs-art::after,.ph-art::after{background:linear-gradient(180deg, rgba(4,10,22,.10) 0, rgba(4,10,22,.42) 96px, rgba(4,10,22,.80) 160px, #040a16 215px)}
   .hs-txt{max-width:none;padding:24px 22px 66px}
-  .hs-shot{display:none}
   .hs-ctl{left:22px}
+  #app.site .hs-h{font-size:clamp(24px, 7.4vw, 30px)}
   #app.site .hs-p{font-size:15px}
 }
 @media (prefers-reduced-motion: reduce){.hs-slide{animation:none}}
@@ -201,7 +217,7 @@ body{background:var(--bg)}
 /* öne çıkan: yatay büyük kart */
 @media (min-width:700px){
   #app.site .feat-card{flex-direction:row;align-items:stretch}
-  #app.site .feat-card .pc-img{flex:0 0 46%;margin:12px 0 12px 12px;aspect-ratio:auto;min-height:230px;background:#fff}
+  #app.site .feat-card .pc-img{flex:0 0 46%;margin:12px 0 12px 12px;aspect-ratio:auto;min-height:230px;background:var(--well-feat)}
   #app.site .feat-card .pc-body{padding:22px 26px}
   #app.site .feat-card .pc-body h3{font-size:clamp(22px, 2.1vw, 27px)}
   #app.site .feat-card .pc-ex{-webkit-line-clamp:5;line-clamp:5;font-size:15.5px}
@@ -249,15 +265,15 @@ body{background:var(--bg)}
 .tool-list a{display:flex;align-items:center;gap:12px;min-height:48px;padding:6px 0;color:var(--ink) !important;text-decoration:none;font-weight:500;font-size:14.5px}
 .tool-list a:hover span:last-child{color:var(--accent)}
 .tl-ico{flex:none;width:38px;height:38px;border-radius:10px;background:var(--navy-2) center/cover no-repeat}
-.tl-ico[data-art="yapistirma"]{background-image:url(tasarim/hero-yapistirma.svg);background-position:72% 50%;background-size:auto 150%}
-.tl-ico[data-art="civata"]{background-image:url(tasarim/hero-civata.svg);background-position:76% 50%;background-size:auto 150%}
-.tl-ico[data-art="alfa"]{background-image:url(tasarim/hero-alfa.svg);background-position:75% 50%;background-size:auto 150%}
+.tl-ico[data-art="yapistirma"]{background-image:url(tasarim/hero-yapistirma.webp);background-position:96% 49%;background-size:auto 160%}
+.tl-ico[data-art="civata"]{background-image:url(tasarim/hero-civata.webp);background-position:80% 40%;background-size:auto 150%}
+.tl-ico[data-art="alfa"]{background-image:url(tasarim/hero-alfa.webp);background-position:88% 20%;background-size:auto 120%}
 #app.site .side-more{margin:10px 0 0;font-weight:600;font-size:14px}
 #app.site .side-more a::after,#app.site .band .btn::after{content:" →"}
 
 /* araç bandı */
 #app.site .card.band{position:relative;display:flex;align-items:center;gap:20px;padding:26px 30px;border:0;color:var(--hero-ink);background:var(--navy-2);isolation:isolate}
-.band-art{border-radius:var(--r);overflow:hidden;background:linear-gradient(90deg, rgba(5,13,28,.92), rgba(7,18,38,.55)), url(tasarim/hero-lazer.svg) right center/cover}
+.band-art{border-radius:var(--r);overflow:hidden;background:linear-gradient(90deg, rgba(5,13,28,.92), rgba(7,18,38,.55)), url(tasarim/hero-lazer.webp) right center/cover}
 .band-txt{flex:1}
 #app.site .card.band .band-h{font-family:var(--serif);color:#fff;font-size:22px;margin:0 0 6px}
 #app.site .band p{color:var(--hero-ink2);margin:0}
@@ -271,6 +287,8 @@ body{background:var(--bg)}
 }
 #app.site .card.post-hero{position:relative;padding:0;border:0;color:var(--hero-ink);background:var(--navy-1);box-shadow:var(--sh-h);isolation:isolate;min-height:300px;display:flex;align-items:flex-end}
 .ph-art{border-radius:var(--r);overflow:hidden}
+/* yazı başlığı bandın %72'sine kadar uzanır: karartma slayttakinden daha sağa yayılır */
+@media (min-width:760px){.ph-art::after{background:linear-gradient(90deg, rgba(5,13,28,.94) 0%, rgba(6,16,34,.84) 42%, rgba(7,18,38,.52) 66%, rgba(7,18,38,0) 94%)}}
 .ph-txt{position:relative;max-width:min(760px, 72%);padding:30px 40px 34px}
 #app.site .post-hero .post-back{margin:0 0 18px;font-size:14px}
 #app.site .post-hero .post-back a{color:#cfe6ff;text-decoration:none;font-weight:600}
@@ -281,7 +299,9 @@ body{background:var(--bg)}
 #app.site .ph-meta{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--hero-ink2);margin:0}
 @media (max-width:759px){
   #app.site .card.post-hero{min-height:340px}
-  .ph-art{background-position:70% center}
+  .post-hero>.ph-art{background-position:62% 0;background-size:max(100%, 520px) auto;background-color:#040a16}
+  .post-hero[data-art="yapistirma"]>.ph-art,.post-hero[data-art="alfa"]>.ph-art{background-position:100% 0}
+  .post-hero[data-art="civata"]>.ph-art{background-position:86% 0}
   .ph-txt{max-width:none;padding:22px 22px 24px}
 }
 /* yazı metni */
@@ -311,6 +331,20 @@ body{background:var(--bg)}
 #app.site .post-table table{font-size:15px}
 #app.site .post-table th,#app.site .post-table td{border:0;border-bottom:1px solid var(--line2);padding:9px 12px}
 #app.site .post-table tr:last-child>*{border-bottom:0}
+/* başlıklar ve metin sütunu satır kırar, sayı ile birimi ayrılmaz; yine de sığmayan tablo yana kayar (design.js: data-ovl, ipucu satırı) */
+#app.site .post-table th,#app.site .post-table td.tx{white-space:normal}
+#app.site .post-table:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.post-table[data-ovl="r"]{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 36px),transparent)}
+.post-table[data-ovl="l"]{-webkit-mask-image:linear-gradient(to left,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(to left,#000 calc(100% - 36px),transparent)}
+.post-table[data-ovl="l r"]{-webkit-mask-image:linear-gradient(to right,transparent,#000 36px,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(to right,transparent,#000 36px,#000 calc(100% - 36px),transparent)}
+#app.site .post>p.tbl-hint{font-size:13.5px;line-height:1.4;color:var(--ink2);margin:-6px 0 16px;text-align:right}
+html[lang="de"] #app.site .post-table th{-webkit-hyphens:auto;hyphens:auto}   /* uzun Almanca birleşik sözcükler */
+@media (max-width:599px){   /* telefonda tablo kartın kenarına yaklaşır, hücreler sıkılaşır */
+  #app.site .post-table{margin-left:-18px;margin-right:-18px}
+  #app.site .post-table th,#app.site .post-table td{padding:7px 5px;font-size:13px;line-height:1.35}
+  #app.site .post-table tr>:first-child{padding-left:8px}
+  #app.site .post-table tbody th{min-width:0}
+}
 #app.site .post .btnrow{margin:18px 0}
 #app.site .post-end{margin:28px 0 0;padding-top:16px;border-top:1px solid var(--line2);font-weight:600}
 #app.site .post-end a{text-decoration:none}
@@ -330,6 +364,38 @@ body{background:var(--bg)}
 .rel-d{font-size:12.5px;color:var(--ink2)}
 #app.site .side-tool .btn{width:100%;box-sizing:border-box;margin-top:4px}
 @media (max-width:999px){.post-side{grid-template-columns:repeat(auto-fit, minmax(260px, 1fr))}}
+/* dar ekran: "Bu yazıda" yazının başında, kapalı gelen kutu; yan sütun yazının altına indiği için oradaki liste gizlenir */
+.toc-m{display:none}
+#app.site .card.toc-m{padding:0}
+.toc-m summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:50px;padding:0 22px;box-sizing:border-box;cursor:pointer;list-style:none;border-radius:var(--r);font-family:var(--serif);font-size:18px;font-weight:700;color:var(--ink)}
+.toc-m summary::-webkit-details-marker{display:none}
+.toc-m summary::after{content:"";flex:none;width:9px;height:9px;margin:-4px 4px 0 0;border-right:2px solid var(--ink2);border-bottom:2px solid var(--ink2);transform:rotate(45deg)}
+.toc-m details[open]>summary::after{margin-top:6px}
+.toc-m summary:focus-visible{outline:2px solid var(--focus);outline-offset:-3px}
+.toc-m .toc-list{margin:2px 22px 18px}
+.toc-m .toc-list a{padding:11px 0 11px 14px}
+@media (max-width:999px){.toc-m{display:block}.post-side>.toc{display:none}}
+
+/* ---- 9b. Beyaz zeminli grafikler koyu temada (koyu, sistem-koyu, karlı gece) ----
+   Dosyalar değişmez. invert + hue-rotate açıklığı çevirir, renk ailesini korur (mavi mavi, kırmızı kırmızı, yeşil yeşil kalır);
+   "screen" karışımı siyaha dönen zemini kutunun lacivertine bırakır. Açık tema ve karlı gündüzde --fig-f:none, --fig-b:normal. */
+#app.site .pc-img,.rel-img{isolation:isolate}
+#app.site .pc-img img,.rel-img img{filter:var(--fig-f);mix-blend-mode:var(--fig-b)}
+#app.site .post-fig{isolation:isolate;background:var(--surface)}
+#app.site .post-fig img{filter:var(--fig-f);mix-blend-mode:var(--fig-b)}
+/* çevrilen resmin kendi zemini ve çerçevesi de çevrilir: bu yüzden koyu temada açık değerler yazılır */
+@media (prefers-color-scheme: dark){:root:not([data-theme]) #app.site .post-fig img{background:#fff;border-color:#d5dee9}}
+:root[data-theme="dark"] #app.site .post-fig img,:root[data-theme="holiday"]:not([data-hol-var="day"]) #app.site .post-fig img{background:#fff;border-color:#d5dee9}
+/* yazısı "sarı bölge", "koyu çubuk" diye anlatan üç şekilde renkler aynen kalır, yalnız parlaklık kısılır */
+:root[data-theme="dark"] #app.site .post-fig img:is([src$="vida-diyagram.svg"],[src$="civata-c-arac.png"],[src$="sok-tork.svg"]),
+:root[data-theme="holiday"]:not([data-hol-var="day"]) #app.site .post-fig img:is([src$="vida-diyagram.svg"],[src$="civata-c-arac.png"],[src$="sok-tork.svg"]){filter:brightness(.84);mix-blend-mode:normal}
+@media (prefers-color-scheme: dark){:root:not([data-theme]) #app.site .post-fig img:is([src$="vida-diyagram.svg"],[src$="civata-c-arac.png"],[src$="sok-tork.svg"]){filter:brightness(.84);mix-blend-mode:normal}}
+
+/* karta özel kapak görseli: kutuyu doldurur, renk çevrilmez (her temada aynı görsel) */
+#app.site .pc-img.cov{position:relative;padding:0;overflow:hidden;background:#081226}
+#app.site .pc-img.cov img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;border-radius:0;filter:none;mix-blend-mode:normal}
+.rel-img.cov{padding:0;background:#081226}
+.rel-img.cov img{object-fit:cover;filter:none;mix-blend-mode:normal}
 
 /* ---- 10. Diğer sayfalar (araçlar, hakkımda, lisans) ---- */
 #app.site:not([data-page="home"]):not([data-page="post"]) main.site-main{max-width:960px}
@@ -353,10 +419,10 @@ body{background:var(--bg)}
 [data-theme="holiday"] #app.site .hs-kicker{background:rgba(255,212,121,.16);border-color:rgba(255,212,121,.45);color:#ffe3a6}
 [data-theme="holiday"] #app.site .brand .mono{background:linear-gradient(135deg, #3d8fe0, #0e3a72);box-shadow:0 4px 14px -4px rgba(255,212,121,.45)}
 [data-theme="holiday"] #app.site .chip-t[aria-pressed="true"]{box-shadow:0 0 0 2px color-mix(in srgb, var(--focus) 40%, transparent)}
-[data-theme="holiday"]:not([data-hol-var="day"]) #app.site .pc-img,[data-theme="holiday"]:not([data-hol-var="day"]) .rel-img{background:#e9eef5}
 @media print{
+  #app.site .pc-img:not(.cov) img,#app.site .post-fig img{filter:none !important;mix-blend-mode:normal !important}
   #app.site .card{box-shadow:none;border-color:#ccc}
-  .hs,.home-side,.post-side,.tagbar,.vsw,.band{display:none !important}
+  .hs,.home-side,.post-side,.toc-m,.tbl-hint,.tagbar,.vsw,.band{display:none !important}
   #app.site .card.post-hero{background:none;color:#000;min-height:0}
   #app.site .post-hero .post-title,#app.site .post-hero .post-back a{color:#000}
   .ph-art{display:none}
